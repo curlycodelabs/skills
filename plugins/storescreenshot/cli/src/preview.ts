@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 
@@ -87,7 +87,20 @@ function drawPhone({ phone }: FrameLayout, offset: number, screenshot?: string):
   return `${shell}<clipPath id="${clip}"><rect ${screen} rx="48"/></clipPath><image ${screen} href="${screenshot}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"/>`;
 }
 
-function drawText({ textBand, headline, subhead, textColor }: FrameLayout): string {
+function textAnchor({ text }: FrameLayout): { x: number; anchor: string } {
+  if (text?.align === 'left') {
+    return { x: text.left, anchor: 'start' };
+  }
+
+  if (text?.align === 'right') {
+    return { x: text.right, anchor: 'end' };
+  }
+
+  return { x: text ? (text.left + text.right) / 2 : FRAME_WIDTH / 2, anchor: 'middle' };
+}
+
+function drawText(layout: FrameLayout): string {
+  const { textBand, headline, subhead, textColor } = layout;
   const height = textBand.bottom - textBand.top;
 
   if (height <= 0) {
@@ -95,13 +108,38 @@ function drawText({ textBand, headline, subhead, textColor }: FrameLayout): stri
   }
 
   const middle = textBand.top + height / 2;
+  const { x, anchor } = textAnchor(layout);
   const band = `<rect x="2" y="${textBand.top}" width="${FRAME_WIDTH - 4}" height="${height}" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="10 8"/>`;
-  const title = `<text x="300" y="${middle}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="56" fill="${textColor}">${escapeXml(headline)}</text>`;
+  const title = `<text x="${x}" y="${middle}" text-anchor="${anchor}" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="56" fill="${textColor}">${escapeXml(headline)}</text>`;
   const line = subhead
-    ? `<text x="300" y="${middle + 52}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="${textColor}">${escapeXml(subhead)}</text>`
+    ? `<text x="${x}" y="${middle + 52}" text-anchor="${anchor}" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="${textColor}">${escapeXml(subhead)}</text>`
     : '';
 
   return `${band}${title}${line}`;
+}
+
+// The callout is a crop of the screenshot, enlarged and laid over the phone: the image is scaled so that the crop fills the box.
+function drawCallout({ callout }: FrameLayout, screenshot?: string): string {
+  if (!callout) {
+    return '';
+  }
+
+  const { left, top, right, bottom, crop } = callout;
+  const width = right - left;
+  const height = bottom - top;
+  const box = `x="${left}" y="${top}" width="${width}" height="${height}" rx="24"`;
+  const shadow = `<rect x="${left}" y="${top + 10}" width="${width}" height="${height}" rx="24" fill="#000000" opacity="0.18"/>`;
+  const outline = `<rect ${box} fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="10 8"/>`;
+
+  if (!screenshot || crop.width <= 0 || crop.height <= 0) {
+    return `${shadow}<rect ${box} fill="#FFFFFF"/>${outline}`;
+  }
+
+  const imageWidth = width / crop.width;
+  const imageHeight = height / crop.height;
+  const image = `<image x="${left - crop.x * imageWidth}" y="${top - crop.y * imageHeight}" width="${imageWidth}" height="${imageHeight}" href="${screenshot}" preserveAspectRatio="none" clip-path="url(#callout-clip)"/>`;
+
+  return `${shadow}<clipPath id="callout-clip"><rect ${box}/></clipPath><rect ${box} fill="#FFFFFF"/>${image}${outline}`;
 }
 
 interface ComposeParams {
@@ -144,6 +182,7 @@ function compose({
     side ? nestLayer(side, 'side-', -WING, FRAME_WIDTH + WING * 2) : '',
     drawPhone(layout, 0, screenshot),
     ...neighborPhones,
+    drawCallout(layout, screenshot),
     drawText(layout),
     '</svg>',
   ].join('\n');
@@ -211,8 +250,10 @@ export async function preview(argv: string[]): Promise<void> {
     return;
   }
 
+  await rm(paths.previewSvg, { force: true });
+
   console.log(`Preview of frame ${frameIndex}: ${paths.preview}`);
   console.log(
-    'Open it and look at it before you send the frame. It shows your layers under the phone with its screenshot, and the headline band as a dashed red outline, which the final frame does not have. The text is set in a stand-in font, so only its place is exact. On a frame with a SIDE layer, the gray wings are the neighbor frames with their phones.',
+    `Open it and look at it before you send the frame. It shows your layers under the phone with its screenshot, and the headline band as a dashed red outline, which the final frame does not have. The text is set in a stand-in font, so only its alignment and its band are exact.${layout.callout ? ' The dashed blue box is the callout, a piece of the screenshot enlarged over the phone: it hides what you draw under it.' : ''} On a frame with a SIDE layer, the gray wings are the neighbor frames with their phones.`,
   );
 }

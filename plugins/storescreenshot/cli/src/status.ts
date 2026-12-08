@@ -71,12 +71,15 @@ export async function status(argv: string[]): Promise<void> {
 
   if (body.step === 'done') {
     console.log(
-      `Every frame is ready. To redraw one, read its instructions file, write the new SVG layers, then run: ${CLI_COMMAND} frame <index> --dir ${dir} --note "<what changed>"`,
+      'Every frame is ready. The instructions files above were written again for a redraw: each one now describes its frame as already drawn and names its current layers.',
+    );
+    console.log(
+      `To redraw one, read its instructions file, write the new SVG layers, look at them with "${CLI_COMMAND} preview <index> --dir ${dir}", then run: ${CLI_COMMAND} frame <index> --dir ${dir} --note "<what changed>"`,
     );
     return;
   }
 
   console.log(
-    `Next: draw each frame that is not ready from its instructions file, then run: ${CLI_COMMAND} frame <index> --dir ${dir}`,
+    `Next: draw each frame that is not ready from its instructions file, look at it with "${CLI_COMMAND} preview <index> --dir ${dir}", then run: ${CLI_COMMAND} frame <index> --dir ${dir}`,
   );
 }

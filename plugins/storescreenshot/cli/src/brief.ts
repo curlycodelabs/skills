@@ -61,7 +61,7 @@ export async function brief(argv: string[]): Promise<void> {
   console.log(`Brief accepted. ${body.frames.length} frames to draw:`);
   console.log(describeFrames(dir, body.frames).join('\n'));
   console.log(
-    `Next: draw the frames one by one. For each frame, read its instructions file, open the screenshot it names, write the SVG layers it asks for, then run: ${CLI_COMMAND} frame <index> --dir ${dir}`,
+    `Next: draw the frames one by one. For each frame, read its instructions file, open the screenshot it names, write the SVG layers it asks for, look at them with "${CLI_COMMAND} preview <index> --dir ${dir}" and fix what reads badly, then run: ${CLI_COMMAND} frame <index> --dir ${dir}`,
   );
   console.log(
     'A refused drawing comes back with its reason: fix it and send it again. After two refusals the server places a flat backdrop on that frame.',

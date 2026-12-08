@@ -16,6 +16,8 @@ export interface FrameLayout {
   headline: string;
   subhead?: string;
   textColor: string;
+  text?: { align: string; left: number; right: number };
+  callout?: Zone & { crop: { x: number; y: number; width: number; height: number } };
 }
 
 export interface StoredFrame extends FrameLayout {
