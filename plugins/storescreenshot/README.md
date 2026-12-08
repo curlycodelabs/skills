@@ -1,16 +1,16 @@
 # StoreScreenshot skill
 
-Turn your iOS app into App Store screenshots from your coding agent. The agent opens your app in the simulator, fills it with believable demo data, captures your best 4 or 5 screens, and sends them to [StoreScreenshot](https://storescreenshot.app), which designs the gallery for you.
+Turn your iOS or Android app into App Store screenshots from your coding agent. The agent opens your app in the simulator, fills it with believable demo data, captures your best screens, then designs the gallery itself on [StoreScreenshot](https://storescreenshot.app): it writes the copy and draws each backdrop, and StoreScreenshot lays out the phone, the fonts, and the texts.
 
 ## Any coding agent
 
-Paste this in Claude Code, Cursor, Codex, Windsurf, Gemini CLI, or any agent with a terminal, in your app's folder:
+Paste this in Claude Code, Codex, or Gemini CLI, in your app's folder:
 
 ```
 Follow https://storescreenshot.app/setup.md to create App Store screenshots for my app
 ```
 
-Nothing to install. The agent follows the guide and runs the [`@curlycode/storescreenshot` CLI](cli) through `npx`.
+Nothing to install. The agent follows the guide and runs the [`@curlycode/storescreenshot` CLI](cli) through `npx`. Use a strong model: Claude Opus and Claude Sonnet are supported, and Claude Haiku is refused.
 
 ## Claude Code plugin
 
@@ -25,12 +25,12 @@ Then ask `Create App Store screenshots for my app with StoreScreenshot`.
 
 ## Connect your account
 
-The first time, the agent opens a StoreScreenshot page in your browser: sign in, or sign up for free, and click **Authorize**. The token is saved on your machine for every later run. Claude shows you the screens it plans to capture, the app description, and the cost in credits before anything is sent. One screenshot credit per screen.
+The first time, the agent opens a StoreScreenshot page in your browser: sign in, or sign up for free, and click **Authorize**. The token is saved on your machine for every later run. Your agent shows you the screens it plans to capture and the app description before anything is sent. Designing is free. Exporting the final files and translating them need the one-time StoreScreenshot license.
 
 ## Requirements
 
-- macOS with Xcode and an iOS simulator
-- An iOS app (Xcode project, Swift package, Expo, or React Native)
+- For an iOS app: macOS with Xcode and an iOS simulator
+- For an Android app: the Android SDK with an emulator
 - Node 18 or newer
 
 ## What is in this folder

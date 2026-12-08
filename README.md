@@ -16,13 +16,13 @@ Or inside Claude Code: `/plugin marketplace add curlycodelabs/skills`. Then inst
 
 | Plugin | What it does | Install |
 | --- | --- | --- |
-| [storescreenshot](plugins/storescreenshot) | Captures your iOS app in the simulator and turns the screens into App Store screenshots on [StoreScreenshot](https://storescreenshot.app). | `/plugin install storescreenshot@curlycode` |
+| [storescreenshot](plugins/storescreenshot) | Captures your app in the simulator and designs its App Store screenshots on [StoreScreenshot](https://storescreenshot.app). | `/plugin install storescreenshot@curlycode` |
 | [code-principles](plugins/code-principles) | Actionable principles for writing, refactoring and debugging code, from Clean Code and The Pragmatic Programmer. | `/plugin install code-principles@curlycode` |
 | [clean-architecture](plugins/clean-architecture) | Architectural principles for boundaries, dependency direction and system structure, from Clean Architecture. | `/plugin install clean-architecture@curlycode` |
 
 ## Any other agent
 
-The StoreScreenshot guide works in any coding agent with a terminal (Cursor, Codex, Windsurf, Gemini CLI). Paste this in your app's folder:
+The StoreScreenshot guide works in other coding agents with a terminal, such as Codex and Gemini CLI. Paste this in your app's folder:
 
 ```
 Follow https://storescreenshot.app/setup.md to create App Store screenshots for my app

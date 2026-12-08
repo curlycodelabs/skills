@@ -1,7 +1,7 @@
 {
   "name": "@curlycode/storescreenshot",
   "version": "1.0.2",
-  "description": "Send your app's screens to StoreScreenshot from any coding agent and get designed App Store screenshots.",
+  "description": "Let your coding agent capture your app and design its App Store screenshots on StoreScreenshot.",
   "type": "module",
   "bin": {
     "storescreenshot": "dist/storescreenshot.js"
@@ -23,8 +23,8 @@
     "simulator",
     "coding agent",
     "claude code",
-    "cursor",
-    "codex"
+    "codex",
+    "gemini cli"
   ],
   "homepage": "https://storescreenshot.app/setup.md",
   "repository": {
