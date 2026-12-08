@@ -1,3 +1,11 @@
+## [1.1.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.0.2...storescreenshot-cli-v1.1.0) (2026-12-08)
+
+### Features
+
+* **storescreenshot:** let the agent preview a frame before it sends it ([402a35a](https://github.com/curlycodelabs/skills/commit/402a35ad2d232968f68aee274ca04156e8317498))
+* **storescreenshot:** let the coding agent design the screenshots itself ([c4b52d2](https://github.com/curlycodelabs/skills/commit/c4b52d2d2b47a166957d79c26be9bcd63ae095b5))
+* **storescreenshot:** show the callout and the text alignment in the preview ([4dca0b0](https://github.com/curlycodelabs/skills/commit/4dca0b02f6100690c924ebfc52e3df50378b6741))
+
 ## [1.0.2](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.0.1...storescreenshot-cli-v1.0.2) (2026-11-28)
 
 ### Refactoring
