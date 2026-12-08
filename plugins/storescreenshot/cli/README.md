@@ -1,35 +1,47 @@
 # @curlycode/storescreenshot
 
-Turn your iOS app into App Store screenshots from any coding agent. Your agent runs the app in the simulator, captures the screens that sell it, and this CLI sends them to [StoreScreenshot](https://storescreenshot.app), which designs the gallery.
+Turn your iOS or Android app into App Store screenshots from your coding agent. Your agent runs the app in the simulator, captures the screens that sell it, and designs the gallery itself: it writes the copy and draws each backdrop, and this CLI sends its work to [StoreScreenshot](https://storescreenshot.app), which lays out the phone, the fonts, and the texts.
+
+Designing is free. Exporting the final files and translating them need the one-time StoreScreenshot license.
 
 ## Use it with your agent
 
-Paste this in Claude Code, Cursor, Codex, or any agent with a terminal, in your app's folder:
+Paste this in Claude Code, Codex, or Gemini CLI, in your app's folder:
 
 ```
 Follow https://storescreenshot.app/setup.md to create App Store screenshots for my app
 ```
 
-The agent reads the guide and runs this CLI through `npx`. Nothing to install.
+The agent reads the guide and runs this CLI through `npx`. Nothing to install. Use a strong model: Claude Opus and Claude Sonnet are supported, Claude Haiku is refused, and a model that was not tested yet runs with a warning.
 
 ## Commands
+
+Every command of a run takes `--dir`, a working folder outside your project that holds the captures, the instructions the CLI writes, and the files the agent writes.
 
 ```bash
 npx -y @curlycode/storescreenshot@latest login
 npx -y @curlycode/storescreenshot@latest me
-npx -y @curlycode/storescreenshot@latest send --app-name "My App" --description-file description.txt 1-home.png 2-detail.png
+npx -y @curlycode/storescreenshot@latest start --dir <folder> --app-name "My App" --description-file <folder>/description.txt --agent "Claude Code" --model "<model>" <folder>/1-home.png <folder>/2-detail.png
+npx -y @curlycode/storescreenshot@latest brief --dir <folder>
+npx -y @curlycode/storescreenshot@latest preview 0 --dir <folder>
+npx -y @curlycode/storescreenshot@latest frame 0 --dir <folder>
+npx -y @curlycode/storescreenshot@latest status --dir <folder>
 ```
 
 - `login` opens StoreScreenshot in the browser. Sign in, or sign up for free, and click Authorize. The token is saved to `~/.config/storescreenshot/token`. On a machine without a browser, create a token in Settings, API tokens, and pipe it to `login --token-stdin`.
-- `me` shows the signed-in account and the screenshot credits left.
-- `send` creates a project from the screenshots, in gallery order, and prints the studio link. One screenshot credit per screen.
+- `me` shows the signed-in account and whether it has the lifetime license.
+- `start` creates the project from the screenshots, in gallery order, with the name of the agent and of the model that will draw. It writes `brief-instructions.md` in the folder and prints the studio link.
+- `brief` sends `<folder>/brief.json`, the brief the agent wrote from those instructions. A refusal lists the fields to fix. On success it writes one `frame-<index>.md` per frame, with the drawing instructions.
+- `preview <index>` renders the drawing of one frame to `<folder>/frame-<index>-preview.png`, under the phone with its screenshot and with the headline band outlined, so the agent looks at its work before sending it. It runs on the machine, with the first renderer it finds: `rsvg-convert`, `sips` (built into macOS), `magick`, or `inkscape`. Without one, it leaves the composed `frame-<index>-preview.svg` to open in a browser.
+- `frame <index>` sends the drawing of one frame: `<folder>/frame-<index>-back.svg`, and `frame-<index>-side.svg` when the frame asks for one. A refused drawing comes back with its reason. Sending a frame that is already ready adds a new version of it, and `--note` labels that version in the studio.
+- `status` lists what is left to draw and writes the instruction files again, to resume a run. With `--project <id>` it loads an existing project into an empty folder, to redraw one of its frames.
 
-`STORESCREENSHOT_TOKEN` overrides the saved token, and `STORESCREENSHOT_API_URL` points the CLI at another server.
+`STORESCREENSHOT_TOKEN` overrides the saved token, and `STORESCREENSHOT_API_URL` points the CLI at another server. The commands the CLI prints then start with that variable, so they reach the same server when pasted.
 
 ## Requirements
 
-Node 18 or newer. Capturing an iOS app needs macOS with Xcode.
+Node 18 or newer. Capturing an iOS app needs macOS with Xcode, and an Android app needs the Android SDK with an emulator.
 
 ## Development
 
-The CLI is written in TypeScript in `src/` and compiled to `dist/`, which is what npm ships. `npm run build` compiles it, and `npm publish` builds it automatically through `prepack`.
+The CLI is written in TypeScript in `src/` and compiled to `dist/`, which is what npm ships. `npm run build` compiles it, and `npm publish` builds it automatically through `prepack`. The `send` command is the flow from before agents designed the screenshots. It is kept, out of the usage text, until every StoreScreenshot server asks for `start`.
