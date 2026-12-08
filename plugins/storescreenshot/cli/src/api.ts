@@ -37,7 +37,12 @@ function tokenFileName(): string {
 
 export const TOKEN_FILE = join(homedir(), '.config', 'storescreenshot', tokenFileName());
 
-export const CLI_COMMAND = 'npx -y @curlycode/storescreenshot@latest';
+const NPX_COMMAND = 'npx -y @curlycode/storescreenshot@latest';
+
+// On another server, the printed commands carry the variable, so they work when pasted as they are.
+export const CLI_COMMAND = IS_DEFAULT_API_URL
+  ? NPX_COMMAND
+  : `STORESCREENSHOT_API_URL=${API_URL} ${NPX_COMMAND}`;
 
 export const SETUP_GUIDE_URL = 'https://storescreenshot.app/setup.md';
 

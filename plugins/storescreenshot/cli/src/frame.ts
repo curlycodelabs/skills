@@ -121,7 +121,9 @@ export async function frame(argv: string[]): Promise<void> {
     console.log(`Reason of the last refusal: ${body.rejection}`);
   }
 
-  console.log(`${body.framesReady} of ${body.framesTotal} frames are ready.`);
+  console.log(
+    `${body.framesReady} of ${body.framesTotal} frames ${body.framesReady === 1 ? 'is' : 'are'} ready.`,
+  );
 
   if (body.framesReady === body.framesTotal) {
     console.log(`Every frame is ready. Give the user the studio link: ${workspace.studioUrl}`);

@@ -3,11 +3,31 @@ import { extname, join, resolve } from 'node:path';
 
 import { API_URL, CLI_COMMAND, fail } from './api.js';
 
+interface Zone {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+export interface FrameLayout {
+  phone?: Zone;
+  textBand: { top: number; bottom: number };
+  headline: string;
+  subhead?: string;
+  textColor: string;
+}
+
+export interface StoredFrame extends FrameLayout {
+  screenshotIndex: number;
+}
+
 export interface Workspace {
   apiUrl: string;
   projectId: string;
   studioUrl: string;
   screenshots: string[];
+  frames?: Record<string, StoredFrame>;
 }
 
 export interface BriefRequest {
@@ -23,6 +43,7 @@ export interface FrameInstructions {
   screenshotUrl?: string;
   layers: string[];
   instructions: string | null;
+  layout?: FrameLayout;
   current?: { backSvgUrl: string; sideSvgUrl?: string };
 }
 
@@ -47,6 +68,8 @@ export function framePaths(dir: string, frameIndex: number) {
     side: join(dir, `frame-${frameIndex}-side.svg`),
     currentBack: join(dir, `frame-${frameIndex}-current-back.svg`),
     currentSide: join(dir, `frame-${frameIndex}-current-side.svg`),
+    previewSvg: join(dir, `frame-${frameIndex}-preview.svg`),
+    preview: join(dir, `frame-${frameIndex}-preview.png`),
   };
 }
 
@@ -195,10 +218,16 @@ async function writeFrame(
   const lines = [
     `# Frame ${frame.frameIndex}`,
     '',
-    `Open this screenshot first. It is the attached image the instructions mention: ${screenshot}`,
+    `Open this screenshot first. The instructions below call it "the attached image": ${screenshot}`,
     `Layers to draw: ${frame.layers.join(', ')}`,
     `Write the BACK layer to ${paths.back}`,
     ...(hasSide ? [`Write the SIDE layer to ${paths.side}`] : []),
+    ...(frame.layout
+      ? [
+          `Look at your drawing before you send it: ${CLI_COMMAND} preview ${frame.frameIndex} --dir ${dir}`,
+          `It writes ${paths.preview}, your layers under the phone and the headline band. Open that image, fix what reads badly, and run it again.`,
+        ]
+      : []),
     `Then send the frame: ${CLI_COMMAND} frame ${frame.frameIndex} --dir ${dir}`,
     '',
     ...(await describeCurrent(dir, frame)),
@@ -220,6 +249,13 @@ export async function writeFrameInstructions(
 
   for (const frame of frames) {
     await writeFrame(dir, workspace, frame);
+
+    if (frame.layout) {
+      workspace.frames = {
+        ...workspace.frames,
+        [frame.frameIndex]: { ...frame.layout, screenshotIndex: frame.screenshotIndex },
+      };
+    }
   }
 
   await writeWorkspace(dir, workspace);

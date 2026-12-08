@@ -23,6 +23,7 @@ npx -y @curlycode/storescreenshot@latest login
 npx -y @curlycode/storescreenshot@latest me
 npx -y @curlycode/storescreenshot@latest start --dir <folder> --app-name "My App" --description-file <folder>/description.txt --agent "Claude Code" --model "<model>" <folder>/1-home.png <folder>/2-detail.png
 npx -y @curlycode/storescreenshot@latest brief --dir <folder>
+npx -y @curlycode/storescreenshot@latest preview 0 --dir <folder>
 npx -y @curlycode/storescreenshot@latest frame 0 --dir <folder>
 npx -y @curlycode/storescreenshot@latest status --dir <folder>
 ```
@@ -31,10 +32,11 @@ npx -y @curlycode/storescreenshot@latest status --dir <folder>
 - `me` shows the signed-in account and whether it has the lifetime license.
 - `start` creates the project from the screenshots, in gallery order, with the name of the agent and of the model that will draw. It writes `brief-instructions.md` in the folder and prints the studio link.
 - `brief` sends `<folder>/brief.json`, the brief the agent wrote from those instructions. A refusal lists the fields to fix. On success it writes one `frame-<index>.md` per frame, with the drawing instructions.
+- `preview <index>` renders the drawing of one frame to `<folder>/frame-<index>-preview.png`, under the phone with its screenshot and with the headline band outlined, so the agent looks at its work before sending it. It runs on the machine, with the first renderer it finds: `rsvg-convert`, `sips` (built into macOS), `magick`, or `inkscape`. Without one, it leaves the composed `frame-<index>-preview.svg` to open in a browser.
 - `frame <index>` sends the drawing of one frame: `<folder>/frame-<index>-back.svg`, and `frame-<index>-side.svg` when the frame asks for one. A refused drawing comes back with its reason. Sending a frame that is already ready adds a new version of it, and `--note` labels that version in the studio.
 - `status` lists what is left to draw and writes the instruction files again, to resume a run. With `--project <id>` it loads an existing project into an empty folder, to redraw one of its frames.
 
-`STORESCREENSHOT_TOKEN` overrides the saved token, and `STORESCREENSHOT_API_URL` points the CLI at another server.
+`STORESCREENSHOT_TOKEN` overrides the saved token, and `STORESCREENSHOT_API_URL` points the CLI at another server. The commands the CLI prints then start with that variable, so they reach the same server when pasted.
 
 ## Requirements
 

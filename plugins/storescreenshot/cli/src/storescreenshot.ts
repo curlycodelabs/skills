@@ -6,6 +6,7 @@ import { API_URL, CLI_COMMAND, IS_DEFAULT_API_URL, SETUP_GUIDE_URL, fail } from 
 import { brief } from './brief.js';
 import { frame } from './frame.js';
 import { login } from './login.js';
+import { preview } from './preview.js';
 import { send } from './send.js';
 import { start } from './start.js';
 import { status } from './status.js';
@@ -23,6 +24,7 @@ const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
   ['me', () => me()],
   ['start', (argv) => start(argv)],
   ['brief', (argv) => brief(argv)],
+  ['preview', (argv) => preview(argv)],
   ['frame', (argv) => frame(argv)],
   ['status', (argv) => status(argv)],
   ['send', (argv) => send(argv)],
@@ -36,6 +38,8 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
   start --dir <folder> --app-name <name> --description-file <file> --agent <agent> --model <model> <screenshots...>
                             Create the project and write the brief instructions in the folder
   brief --dir <folder>      Send <folder>/brief.json and write the instructions of each frame
+  preview <index> --dir <folder>
+                            Render the drawing of a frame under its phone, to look at it before sending
   frame <index> --dir <folder> [--note <text>]
                             Send <folder>/frame-<index>-back.svg (and -side.svg) as the drawing of a frame
   status --dir <folder> [--project <id>]
