@@ -12,6 +12,16 @@
       "name": "storescreenshot",
       "source": "./plugins/storescreenshot",
       "description": "Capture your iOS app in the simulator and turn the screens into App Store screenshots on StoreScreenshot."
+    },
+    {
+      "name": "code-principles",
+      "source": "./plugins/code-principles",
+      "description": "Actionable principles for writing, refactoring and debugging code, distilled from Clean Code and The Pragmatic Programmer."
+    },
+    {
+      "name": "clean-architecture",
+      "source": "./plugins/clean-architecture",
+      "description": "Architectural principles for boundaries, dependency direction and system structure, distilled from Clean Architecture."
     }
   ]
 }

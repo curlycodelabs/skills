@@ -1,0 +1,10 @@
+{
+  "name": "code-principles",
+  "version": "1.0.0",
+  "description": "Actionable principles for writing, refactoring and debugging code, distilled from Clean Code and The Pragmatic Programmer.",
+  "author": {
+    "name": "CurlyCode Labs",
+    "url": "https://github.com/curlycodelabs"
+  },
+  "license": "MIT"
+}
