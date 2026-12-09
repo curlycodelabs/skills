@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.2.0...storescreenshot-cli-v1.2.1) (2026-12-09)
+
+### Bug Fixes
+
+* **storescreenshot-cli:** say that only the first 2 screenshots are visible without the license ([4d33424](https://github.com/curlycodelabs/skills/commit/4d33424233a3cd6b6f7b3c50b2f4403df8047392))
+
 ## [1.2.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.1.0...storescreenshot-cli-v1.2.0) (2026-12-09)
 
 ### Features
