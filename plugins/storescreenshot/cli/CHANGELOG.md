@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.1.0...storescreenshot-cli-v1.2.0) (2026-12-09)
+
+### Features
+
+* **storescreenshot-cli:** delete the local files of a frame locked on the free plan ([63ce826](https://github.com/curlycodelabs/skills/commit/63ce826b67c42bcd54b945b0c16e03f29f7d25c2))
+
 ## [1.1.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.0.2...storescreenshot-cli-v1.1.0) (2026-12-08)
 
 ### Features
