@@ -3,7 +3,13 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { CLI_COMMAND, fail, failRefused, request } from './api.js';
-import { framePaths, readWorkspace, requireDir } from './workspace.js';
+import {
+  LOCKED_FRAME_NOTE,
+  framePaths,
+  readWorkspace,
+  removeFrameFiles,
+  requireDir,
+} from './workspace.js';
 
 interface FrameAccepted {
   frameIndex: number;
@@ -14,6 +20,7 @@ interface FrameAccepted {
   framesTotal: number;
   rejection: string;
   warning: string;
+  isLocked: boolean;
 }
 
 async function readSvg(path: string, layer: string): Promise<string> {
@@ -112,6 +119,11 @@ export async function frame(argv: string[]): Promise<void> {
   const outcome = body.isRedraw ? 'has a new version' : 'is ready';
 
   console.log(`Frame ${frameIndex} ${outcome} (version ${body.version}).`);
+
+  if (body.isLocked) {
+    await removeFrameFiles(dir, frameIndex);
+    console.log(LOCKED_FRAME_NOTE);
+  }
 
   if (body.warning) {
     console.log(`Warning: ${body.warning}`);

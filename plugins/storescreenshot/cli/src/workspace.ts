@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 
 import { API_URL, CLI_COMMAND, fail } from './api.js';
@@ -47,6 +47,7 @@ export interface FrameInstructions {
   instructions: string | null;
   layout?: FrameLayout;
   current?: { backSvgUrl: string; sideSvgUrl?: string };
+  isLocked?: boolean;
 }
 
 const WORKSPACE_FILE = 'project.json';
@@ -73,6 +74,15 @@ export function framePaths(dir: string, frameIndex: number) {
     previewSvg: join(dir, `frame-${frameIndex}-preview.svg`),
     preview: join(dir, `frame-${frameIndex}-preview.png`),
   };
+}
+
+export const LOCKED_FRAME_NOTE =
+  'It is locked on the free plan: the user sees it blurred in the studio until they buy the lifetime license, and it cannot be drawn again until then. Its local files were deleted, so do not try to recover or rebuild its drawing.';
+
+export async function removeFrameFiles(dir: string, frameIndex: number): Promise<void> {
+  await Promise.all(
+    Object.values(framePaths(dir, frameIndex)).map((path) => rm(path, { force: true })),
+  );
 }
 
 export async function findWorkspace(dir: string): Promise<Workspace | undefined> {
@@ -204,6 +214,11 @@ async function writeFrame(
   workspace: Workspace,
   frame: FrameInstructions,
 ): Promise<void> {
+  if (frame.isLocked) {
+    await removeFrameFiles(dir, frame.frameIndex);
+    return;
+  }
+
   if (!frame.instructions) {
     return;
   }
@@ -264,7 +279,11 @@ export async function writeFrameInstructions(
 }
 
 export function describeFrames(dir: string, frames: FrameInstructions[]): string[] {
-  return frames.map(({ frameIndex, status, drawings }) => {
+  return frames.map(({ frameIndex, status, drawings, isLocked }) => {
+    if (isLocked) {
+      return `  frame ${frameIndex}: ready and locked on the free plan. ${LOCKED_FRAME_NOTE}`;
+    }
+
     const state = status === 'ready' ? `ready, ${drawings} drawing(s) sent` : status;
 
     return `  frame ${frameIndex}: ${state}. Instructions: ${framePaths(dir, frameIndex).instructions}`;
