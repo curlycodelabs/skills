@@ -2,7 +2,7 @@
 
 Turn your iOS or Android app into App Store screenshots from your coding agent. Your agent runs the app in the simulator, captures the screens that sell it, and designs the gallery itself: it writes the copy and draws each backdrop, and this CLI sends its work to [StoreScreenshot](https://storescreenshot.app), which lays out the phone, the fonts, and the texts.
 
-Designing is free. Exporting the final files and translating them need the one-time StoreScreenshot license.
+Designing is free, and the first 2 screenshots of each set are visible for free. The one-time StoreScreenshot license shows the others, which stay blurred until then, and adds export and translations.
 
 ## Use it with your agent
 

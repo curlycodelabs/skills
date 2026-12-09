@@ -25,7 +25,7 @@ export async function me(): Promise<void> {
 
   if (body.hasLicense === false) {
     console.log(
-      `Lifetime license: no. Designing is free. Export and translations need the one-time license: ${PRICING_URL}`,
+      `Lifetime license: no. Designing is free, but only the first 2 screenshots of each set are visible: the others stay blurred in the studio. The one-time license shows them all and adds export and translations: ${PRICING_URL}`,
     );
   }
 

@@ -25,7 +25,7 @@ Then ask `Create App Store screenshots for my app with StoreScreenshot`.
 
 ## Connect your account
 
-The first time, the agent opens a StoreScreenshot page in your browser: sign in, or sign up for free, and click **Authorize**. The token is saved on your machine for every later run. Your agent shows you the screens it plans to capture and the app description before anything is sent. Designing is free. Exporting the final files and translating them need the one-time StoreScreenshot license.
+The first time, the agent opens a StoreScreenshot page in your browser: sign in, or sign up for free, and click **Authorize**. The token is saved on your machine for every later run. Your agent shows you the screens it plans to capture and the app description before anything is sent. Designing is free, and the first 2 screenshots of each set are visible for free. The one-time StoreScreenshot license shows the others, which stay blurred until then, and adds export and translations.
 
 ## Requirements
 
