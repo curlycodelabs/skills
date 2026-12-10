@@ -1,16 +1,16 @@
-# StoreScreenshot skill
+# StoreScreenshot skill: App Store screenshots from your coding agent
 
-Turn your iOS or Android app into App Store screenshots from your coding agent. The agent opens your app in the simulator, fills it with believable demo data, captures your best screens, then designs the gallery itself on [StoreScreenshot](https://storescreenshot.app): it writes the copy and draws each backdrop, and StoreScreenshot lays out the phone, the fonts, and the texts.
+Turn your iOS or Android app into App Store and Google Play screenshots from your coding agent. The agent opens your app in the simulator, fills it with believable demo data, captures your best screens, then designs the gallery itself on [StoreScreenshot](https://storescreenshot.app/?utm_source=github&utm_medium=readme), the app store screenshot generator: it writes the copy and draws each backdrop, and StoreScreenshot lays out the phone, the fonts, and the texts.
 
 ## Any coding agent
 
-Paste this in Claude Code, Codex, or Gemini CLI, in your app's folder:
+Paste this in Claude Code, Codex, Antigravity, Grok Build, or any other coding agent with a terminal, in your app's folder:
 
 ```
 Follow https://storescreenshot.app/setup.md to create App Store screenshots for my app
 ```
 
-Nothing to install. The agent follows the guide and runs the [`@curlycode/storescreenshot` CLI](cli) through `npx`. Use a strong model: Claude Opus and Claude Sonnet are supported, and Claude Haiku is refused.
+Nothing to install. The agent follows the guide and runs the [`@curlycode/storescreenshot` CLI](cli) through `npx`. Use a strong model: the [guide](https://storescreenshot.app/setup.md) lists the supported ones, and small models such as Claude Haiku are refused.
 
 ## Claude Code plugin
 
@@ -37,3 +37,9 @@ The first time, the agent opens a StoreScreenshot page in your browser: sign in,
 
 - `skills/storescreenshot/SKILL.md`: the Claude Code skill. It loads the guide from https://storescreenshot.app/setup.md, so it stays current without an update
 - `cli/`: the `@curlycode/storescreenshot` npm package the agent runs
+
+## Guides
+
+- [App Store screenshot sizes](https://storescreenshot.app/guides/app-store-screenshot-sizes?utm_source=github&utm_medium=readme): every size Apple accepts, and the one it requires
+- [App Store screenshots with Claude Code](https://storescreenshot.app/blog/app-store-screenshots-claude-code?utm_source=github&utm_medium=readme): the two setups, with the exact commands
+- [StoreScreenshot MCP server](https://storescreenshot.app/mcp-server?utm_source=github&utm_medium=readme): for an agent that connects through MCP
