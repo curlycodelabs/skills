@@ -1,6 +1,6 @@
 {
   "name": "storescreenshot",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Capture your app in the simulator and design its App Store screenshots on StoreScreenshot.",
   "author": {
     "name": "StoreScreenshot",

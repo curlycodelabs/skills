@@ -1,3 +1,9 @@
+## [0.4.2](https://github.com/curlycodelabs/skills/compare/storescreenshot-v0.4.1...storescreenshot-v0.4.2) (2026-12-10)
+
+### Documentation
+
+* **storescreenshot:** name the agents the landing lists and link the guides ([1862ef6](https://github.com/curlycodelabs/skills/commit/1862ef66b434dfca68a46ca886705c825a108d9f))
+
 ## [0.4.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-v0.4.0...storescreenshot-v0.4.1) (2026-12-09)
 
 ### Bug Fixes
