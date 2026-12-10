@@ -1,18 +1,18 @@
 # @curlycode/storescreenshot
 
-Turn your iOS or Android app into App Store screenshots from your coding agent. Your agent runs the app in the simulator, captures the screens that sell it, and designs the gallery itself: it writes the copy and draws each backdrop, and this CLI sends its work to [StoreScreenshot](https://storescreenshot.app), which lays out the phone, the fonts, and the texts.
+Turn your iOS or Android app into App Store and Google Play screenshots from your coding agent. Your agent runs the app in the simulator, captures the screens that sell it, and designs the gallery itself: it writes the copy and draws each backdrop, and this CLI sends its work to [StoreScreenshot](https://storescreenshot.app/?utm_source=npm&utm_medium=readme), the app store screenshot generator, which lays out the phone, the fonts, and the texts.
 
 Designing is free, and the first 2 screenshots of each set are visible for free. The one-time StoreScreenshot license shows the others, which stay blurred until then, and adds export and translations.
 
 ## Use it with your agent
 
-Paste this in Claude Code, Codex, or Gemini CLI, in your app's folder:
+Paste this in Claude Code, Codex, Antigravity, Grok Build, or any other coding agent with a terminal, in your app's folder:
 
 ```
 Follow https://storescreenshot.app/setup.md to create App Store screenshots for my app
 ```
 
-The agent reads the guide and runs this CLI through `npx`. Nothing to install. Use a strong model: Claude Opus and Claude Sonnet are supported, Claude Haiku is refused, and a model that was not tested yet runs with a warning.
+The agent reads the guide and runs this CLI through `npx`. Nothing to install. Use a strong model: the [guide](https://storescreenshot.app/setup.md) lists the supported ones, small models such as Claude Haiku are refused, and a model that was not tested yet runs with a warning.
 
 ## Commands
 
@@ -28,7 +28,7 @@ npx -y @curlycode/storescreenshot@latest frame 0 --dir <folder>
 npx -y @curlycode/storescreenshot@latest status --dir <folder>
 ```
 
-- `login` opens StoreScreenshot in the browser. Sign in, or sign up for free, and click Authorize. The token is saved to `~/.config/storescreenshot/token`. On a machine without a browser, create a token in Settings, API tokens, and pipe it to `login --token-stdin`.
+- `login` opens StoreScreenshot in the browser. Sign in, or sign up for free, and click Authorize. The token is saved to `~/.config/storescreenshot/token`. On a machine without a browser, create a token in Settings, Agents, and pipe it to `login --token-stdin`.
 - `me` shows the signed-in account and whether it has the lifetime license.
 - `start` creates the project from the screenshots, in gallery order, with the name of the agent and of the model that will draw. It writes `brief-instructions.md` in the folder and prints the studio link.
 - `brief` sends `<folder>/brief.json`, the brief the agent wrote from those instructions. A refusal lists the fields to fix. On success it writes one `frame-<index>.md` per frame, with the drawing instructions.
@@ -41,6 +41,12 @@ npx -y @curlycode/storescreenshot@latest status --dir <folder>
 ## Requirements
 
 Node 18 or newer. Capturing an iOS app needs macOS with Xcode, and an Android app needs the Android SDK with an emulator.
+
+## Guides
+
+- [App Store screenshot sizes](https://storescreenshot.app/guides/app-store-screenshot-sizes?utm_source=npm&utm_medium=readme): every size Apple accepts, and the one it requires
+- [App Store screenshots with Claude Code](https://storescreenshot.app/blog/app-store-screenshots-claude-code?utm_source=npm&utm_medium=readme): the two setups, with the exact commands
+- [StoreScreenshot MCP server](https://storescreenshot.app/mcp-server?utm_source=npm&utm_medium=readme): for an agent that connects through MCP
 
 ## Development
 

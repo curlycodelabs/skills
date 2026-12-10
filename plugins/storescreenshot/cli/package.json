@@ -19,14 +19,18 @@
   "keywords": [
     "app store screenshots",
     "app store screenshot generator",
+    "google play screenshots",
     "ios",
+    "android",
     "simulator",
     "coding agent",
     "claude code",
     "codex",
-    "gemini cli"
+    "antigravity",
+    "grok build",
+    "mcp"
   ],
-  "homepage": "https://storescreenshot.app/setup.md",
+  "homepage": "https://storescreenshot.app/?utm_source=npm&utm_medium=package",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/curlycodelabs/skills.git",
