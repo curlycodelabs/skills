@@ -1,3 +1,9 @@
+## [1.2.2](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.2.1...storescreenshot-cli-v1.2.2) (2026-12-10)
+
+### Documentation
+
+* **storescreenshot-cli:** name the agents the landing lists and link the guides ([3e09391](https://github.com/curlycodelabs/skills/commit/3e09391fa4a8d989e137de98f7e99076be7f670d))
+
 ## [1.2.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.2.0...storescreenshot-cli-v1.2.1) (2026-12-09)
 
 ### Bug Fixes
