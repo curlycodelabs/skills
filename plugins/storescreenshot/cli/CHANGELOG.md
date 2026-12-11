@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.3.0...storescreenshot-cli-v1.3.1) (2026-12-11)
+
+### Documentation
+
+* **storescreenshot-cli:** say which captures make an ipad project ([ad232fc](https://github.com/curlycodelabs/skills/commit/ad232fc9849ec10d852a72fa13ca9236ff2d35b3))
+
 ## [1.3.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.2.2...storescreenshot-cli-v1.3.0) (2026-12-11)
 
 ### Features
