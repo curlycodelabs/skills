@@ -13,6 +13,7 @@ import {
 
 interface ProjectStarted {
   projectId: string;
+  format?: string;
   studioUrl: string;
   agent: { modelStatus: string; warning?: string; brief: BriefRequest };
 }
@@ -71,7 +72,7 @@ export async function start(argv: string[]): Promise<void> {
   });
 
   const { status, body } = response;
-  const { projectId, studioUrl, agent: run } = body;
+  const { projectId, format, studioUrl, agent: run } = body;
 
   if (status !== 201 || !projectId || !studioUrl) {
     failRefused(response);
@@ -94,6 +95,12 @@ export async function start(argv: string[]): Promise<void> {
 
   console.log(`Project ${projectId} created. Nothing is drawn yet: you design it.`);
   console.log(`Studio link: ${studioUrl}`);
+
+  if (format === 'tablet') {
+    console.log(
+      'The captures are tablet captures, so this is an iPad project: every frame is a 3:4 canvas around a tablet, and the set exports for the App Store only, at 2064 x 2752.',
+    );
+  }
 
   if (run.warning) {
     console.log(`Warning: ${run.warning}`);

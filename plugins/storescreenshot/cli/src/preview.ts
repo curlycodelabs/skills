@@ -5,6 +5,7 @@ import { parseArgs, promisify } from 'node:util';
 
 import { CLI_COMMAND, fail } from './api.js';
 import {
+  type Canvas,
   type FrameLayout,
   type StoredFrame,
   framePaths,
@@ -14,10 +15,23 @@ import {
 
 const run = promisify(execFile);
 
-const FRAME_WIDTH = 600;
-const FRAME_HEIGHT = 1300;
+// A project made before the server sent the canvas is a phone project.
+const PHONE_CANVAS: Canvas = { width: 600, height: 1300 };
+const TABLET_MIN_ASPECT = 0.62;
 const WING = 200;
 const BEZEL = 12;
+
+interface DeviceShape {
+  shellRadius: number;
+  screenRadius: number;
+}
+
+const PHONE_SHAPE: DeviceShape = { shellRadius: 60, screenRadius: 48 };
+const TABLET_SHAPE: DeviceShape = { shellRadius: 34, screenRadius: 22 };
+
+function deviceShape({ width, height }: Canvas): DeviceShape {
+  return width / height >= TABLET_MIN_ASPECT ? TABLET_SHAPE : PHONE_SHAPE;
+}
 
 const MIME_TYPES: Record<string, string> = {
   '.png': 'image/png',
@@ -39,7 +53,13 @@ function escapeXml(text: string): string {
 }
 
 // Two layers in one document must not share ids, so each layer gets its own prefix.
-function nestLayer(svg: string, prefix: string, left: number, width: number): string {
+function nestLayer(
+  svg: string,
+  prefix: string,
+  left: number,
+  width: number,
+  height: number,
+): string {
   const body = svg
     .replace(/<\?xml[^>]*\?>|<!DOCTYPE[^>]*>/g, '')
     .replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`)
@@ -49,7 +69,7 @@ function nestLayer(svg: string, prefix: string, left: number, width: number): st
   return body.replace(/<svg\b([^>]*)>/, (_tag, attributes: string) => {
     const kept = attributes.replace(/\s(?:width|height|x|y|viewBox)="[^"]*"/g, '');
 
-    return `<svg${kept} x="${left}" y="0" width="${width}" height="${FRAME_HEIGHT}" viewBox="${left} 0 ${width} ${FRAME_HEIGHT}">`;
+    return `<svg${kept} x="${left}" y="0" width="${width}" height="${height}" viewBox="${left} 0 ${width} ${height}">`;
   });
 }
 
@@ -67,7 +87,12 @@ async function embedScreenshot(path: string | undefined): Promise<string | undef
   }
 }
 
-function drawPhone({ phone }: FrameLayout, offset: number, screenshot?: string): string {
+function drawPhone(
+  { phone }: FrameLayout,
+  shape: DeviceShape,
+  offset: number,
+  screenshot?: string,
+): string {
   if (!phone) {
     return '';
   }
@@ -75,7 +100,7 @@ function drawPhone({ phone }: FrameLayout, offset: number, screenshot?: string):
   const x = phone.left + offset;
   const width = phone.right - phone.left;
   const height = phone.bottom - phone.top;
-  const shell = `<rect x="${x}" y="${phone.top}" width="${width}" height="${height}" rx="60" fill="#18181B"/>`;
+  const shell = `<rect x="${x}" y="${phone.top}" width="${width}" height="${height}" rx="${shape.shellRadius}" fill="#18181B"/>`;
 
   if (!screenshot) {
     return shell;
@@ -84,10 +109,10 @@ function drawPhone({ phone }: FrameLayout, offset: number, screenshot?: string):
   const clip = `phone-screen-${offset + WING}`;
   const screen = `x="${x + BEZEL}" y="${phone.top + BEZEL}" width="${width - BEZEL * 2}" height="${height - BEZEL * 2}"`;
 
-  return `${shell}<clipPath id="${clip}"><rect ${screen} rx="48"/></clipPath><image ${screen} href="${screenshot}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"/>`;
+  return `${shell}<clipPath id="${clip}"><rect ${screen} rx="${shape.screenRadius}"/></clipPath><image ${screen} href="${screenshot}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"/>`;
 }
 
-function textAnchor({ text }: FrameLayout): { x: number; anchor: string } {
+function textAnchor({ text }: FrameLayout, canvas: Canvas): { x: number; anchor: string } {
   if (text?.align === 'left') {
     return { x: text.left, anchor: 'start' };
   }
@@ -96,10 +121,10 @@ function textAnchor({ text }: FrameLayout): { x: number; anchor: string } {
     return { x: text.right, anchor: 'end' };
   }
 
-  return { x: text ? (text.left + text.right) / 2 : FRAME_WIDTH / 2, anchor: 'middle' };
+  return { x: text ? (text.left + text.right) / 2 : canvas.width / 2, anchor: 'middle' };
 }
 
-function drawText(layout: FrameLayout): string {
+function drawText(layout: FrameLayout, canvas: Canvas): string {
   const { textBand, headline, subhead, textColor } = layout;
   const height = textBand.bottom - textBand.top;
 
@@ -108,8 +133,8 @@ function drawText(layout: FrameLayout): string {
   }
 
   const middle = textBand.top + height / 2;
-  const { x, anchor } = textAnchor(layout);
-  const band = `<rect x="2" y="${textBand.top}" width="${FRAME_WIDTH - 4}" height="${height}" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="10 8"/>`;
+  const { x, anchor } = textAnchor(layout, canvas);
+  const band = `<rect x="2" y="${textBand.top}" width="${canvas.width - 4}" height="${height}" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="10 8"/>`;
   const title = `<text x="${x}" y="${middle}" text-anchor="${anchor}" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="56" fill="${textColor}">${escapeXml(headline)}</text>`;
   const line = subhead
     ? `<text x="${x}" y="${middle + 52}" text-anchor="${anchor}" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="${textColor}">${escapeXml(subhead)}</text>`
@@ -159,31 +184,36 @@ function compose({
   side,
   screenshot,
 }: ComposeParams): string {
+  const canvas = layout.canvas ?? PHONE_CANVAS;
+  const shape = deviceShape(canvas);
   const left = side ? -WING : 0;
-  const width = side ? FRAME_WIDTH + WING * 2 : FRAME_WIDTH;
+  const width = side ? canvas.width + WING * 2 : canvas.width;
   const before = frames[frameIndex - 1];
   const after = frames[frameIndex + 1];
 
   const neighbors = side
     ? [
-        `<rect x="${-WING}" y="0" width="${WING}" height="${FRAME_HEIGHT}" fill="#E4E4E7"/>`,
-        `<rect x="${FRAME_WIDTH}" y="0" width="${WING}" height="${FRAME_HEIGHT}" fill="#E4E4E7"/>`,
+        `<rect x="${-WING}" y="0" width="${WING}" height="${canvas.height}" fill="#E4E4E7"/>`,
+        `<rect x="${canvas.width}" y="0" width="${WING}" height="${canvas.height}" fill="#E4E4E7"/>`,
       ]
     : [];
 
   const neighborPhones = side
-    ? [before ? drawPhone(before, -FRAME_WIDTH) : '', after ? drawPhone(after, FRAME_WIDTH) : '']
+    ? [
+        before ? drawPhone(before, shape, -canvas.width) : '',
+        after ? drawPhone(after, shape, canvas.width) : '',
+      ]
     : [];
 
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} 0 ${width} ${FRAME_HEIGHT}" width="${width}" height="${FRAME_HEIGHT}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} 0 ${width} ${canvas.height}" width="${width}" height="${canvas.height}">`,
     ...neighbors,
-    nestLayer(back, 'back-', 0, FRAME_WIDTH),
-    side ? nestLayer(side, 'side-', -WING, FRAME_WIDTH + WING * 2) : '',
-    drawPhone(layout, 0, screenshot),
+    nestLayer(back, 'back-', 0, canvas.width, canvas.height),
+    side ? nestLayer(side, 'side-', -WING, canvas.width + WING * 2, canvas.height) : '',
+    drawPhone(layout, shape, 0, screenshot),
     ...neighborPhones,
     drawCallout(layout, screenshot),
-    drawText(layout),
+    drawText(layout, canvas),
     '</svg>',
   ].join('\n');
 }
@@ -254,6 +284,6 @@ export async function preview(argv: string[]): Promise<void> {
 
   console.log(`Preview of frame ${frameIndex}: ${paths.preview}`);
   console.log(
-    `Open it and look at it before you send the frame. It shows your layers under the phone with its screenshot, and the headline band as a dashed red outline, which the final frame does not have. The text is set in a stand-in font, so only its alignment and its band are exact.${layout.callout ? ' The dashed blue box is the callout, a piece of the screenshot enlarged over the phone: it hides what you draw under it.' : ''} On a frame with a SIDE layer, the gray wings are the neighbor frames with their phones.`,
+    `Open it and look at it before you send the frame. It shows your layers under the device with its screenshot, and the headline band as a dashed red outline, which the final frame does not have. The text is set in a stand-in font, so only its alignment and its band are exact.${layout.callout ? ' The dashed blue box is the callout, a piece of the screenshot enlarged over the device: it hides what you draw under it.' : ''} On a frame with a SIDE layer, the gray wings are the neighbor frames with their devices.`,
   );
 }

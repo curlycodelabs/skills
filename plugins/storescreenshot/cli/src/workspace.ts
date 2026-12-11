@@ -10,7 +10,13 @@ interface Zone {
   bottom: number;
 }
 
+export interface Canvas {
+  width: number;
+  height: number;
+}
+
 export interface FrameLayout {
+  canvas?: Canvas;
   phone?: Zone;
   textBand: { top: number; bottom: number };
   headline: string;
@@ -242,7 +248,7 @@ async function writeFrame(
     ...(frame.layout
       ? [
           `Look at your drawing before you send it: ${CLI_COMMAND} preview ${frame.frameIndex} --dir ${dir}`,
-          `It writes ${paths.preview}, your layers under the phone and the headline band. Open that image, fix what reads badly, and run it again.`,
+          `It writes ${paths.preview}, your layers under the device and the headline band. Open that image, fix what reads badly, and run it again.`,
         ]
       : []),
     `Then send the frame: ${CLI_COMMAND} frame ${frame.frameIndex} --dir ${dir}`,

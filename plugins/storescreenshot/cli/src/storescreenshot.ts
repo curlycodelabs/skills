@@ -39,7 +39,7 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
                             Create the project and write the brief instructions in the folder
   brief --dir <folder>      Send <folder>/brief.json and write the instructions of each frame
   preview <index> --dir <folder>
-                            Render the drawing of a frame under its phone, to look at it before sending
+                            Render the drawing of a frame under its device, to look at it before sending
   frame <index> --dir <folder> [--note <text>]
                             Send <folder>/frame-<index>-back.svg (and -side.svg) as the drawing of a frame
   status --dir <folder> [--project <id>]
