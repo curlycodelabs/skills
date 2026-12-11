@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.2.2...storescreenshot-cli-v1.3.0) (2026-12-11)
+
+### Features
+
+* **storescreenshot-cli:** preview an ipad project on its own canvas ([ce1e325](https://github.com/curlycodelabs/skills/commit/ce1e3258b54731b7dbfc4929963a8d02f2292c3c))
+
 ## [1.2.2](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.2.1...storescreenshot-cli-v1.2.2) (2026-12-10)
 
 ### Documentation
