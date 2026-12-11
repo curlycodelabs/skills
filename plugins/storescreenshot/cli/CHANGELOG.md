@@ -1,3 +1,9 @@
+## [1.3.2](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.3.1...storescreenshot-cli-v1.3.2) (2026-12-11)
+
+### Documentation
+
+* **storescreenshot-cli:** note that 1.3.0 and 1.3.1 never reached npm ([6669bd0](https://github.com/curlycodelabs/skills/commit/6669bd04fab11541be5a7f84e0a74bc20b970da2))
+
 ## [1.3.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.3.0...storescreenshot-cli-v1.3.1) (2026-12-11)
 
 Not published on npm: the publish step failed during an npm incident on publishing with provenance. Its changes ship in 1.3.2.
