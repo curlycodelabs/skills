@@ -1,3 +1,10 @@
+## [1.4.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.3.2...storescreenshot-cli-v1.4.0) (2026-12-12)
+
+### Features
+
+* **storescreenshot-cli:** add a frame to an existing project or remove one ([899ce6c](https://github.com/curlycodelabs/skills/commit/899ce6cf3f47cddd7091ebcb7daa1492c92b8650))
+* **storescreenshot-cli:** replace captures and correct texts of an existing project ([57e1805](https://github.com/curlycodelabs/skills/commit/57e180528421ec8f78fc05f82ef0101952273915))
+
 ## [1.3.2](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.3.1...storescreenshot-cli-v1.3.2) (2026-12-11)
 
 ### Documentation
