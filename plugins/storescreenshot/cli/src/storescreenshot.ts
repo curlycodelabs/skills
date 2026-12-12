@@ -6,6 +6,7 @@ import { API_URL, CLI_COMMAND, IS_DEFAULT_API_URL, SETUP_GUIDE_URL, fail } from 
 import { brief } from './brief.js';
 import { captures } from './captures.js';
 import { frame } from './frame.js';
+import { addFrame, removeFrame } from './frames.js';
 import { login } from './login.js';
 import { preview } from './preview.js';
 import { send } from './send.js';
@@ -31,6 +32,8 @@ const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
   ['status', (argv) => status(argv)],
   ['captures', (argv) => captures(argv)],
   ['texts', (argv) => texts(argv)],
+  ['add-frame', (argv) => addFrame(argv)],
+  ['remove-frame', (argv) => removeFrame(argv)],
   ['send', (argv) => send(argv)],
   ['--version', () => version()],
 ]);
@@ -52,6 +55,10 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
                             Replace captures of an existing project, on its original branch or a language branch
   texts --project <id> [--locale <code>] --file <file> [--send]
                             Write the texts of a branch to a JSON file, or send that file back with --send
+  add-frame --dir <folder> --capture <file> --headline <text> [--subhead <text>] --illustration <text>
+                            Add a frame at the end of an existing project, then draw it like any other frame
+  remove-frame <index> --dir <folder> | --project <id>
+                            Remove a frame from an existing project, in every language
 
 Full guide for coding agents: ${SETUP_GUIDE_URL}`;
 

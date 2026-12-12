@@ -28,6 +28,8 @@ npx -y @curlycode/storescreenshot@latest frame 0 --dir <folder>
 npx -y @curlycode/storescreenshot@latest status --dir <folder>
 npx -y @curlycode/storescreenshot@latest captures --project <id> 1=<folder>/2-detail.png
 npx -y @curlycode/storescreenshot@latest texts --project <id> --locale fr --file <folder>/texts-fr.json
+npx -y @curlycode/storescreenshot@latest add-frame --dir <folder> --capture <folder>/6-stats.png --headline "Track your wins" --illustration "A trophy on a soft podium"
+npx -y @curlycode/storescreenshot@latest remove-frame 2 --dir <folder>
 ```
 
 - `login` opens StoreScreenshot in the browser. Sign in, or sign up for free, and click Authorize. The token is saved to `~/.config/storescreenshot/token`. On a machine without a browser, create a token in Settings, Agents, and pipe it to `login --token-stdin`.
@@ -39,6 +41,8 @@ npx -y @curlycode/storescreenshot@latest texts --project <id> --locale fr --file
 - `status` lists what is left to draw and writes the instruction files again, to resume a run. With `--project <id>` it loads an existing project into an empty folder, to redraw one of its frames.
 - `captures` replaces app captures inside the devices of a project that already exists, so a set is updated in place when the app changed, with no new project. Each file is passed as `<index>=<file>`, where the first screenshot is 0, or every file with no index to replace them all. It works on the original branch, or on a language branch with `--locale <code>` (or `--branch <id>`). The layout, the texts, and the drawings stay as they are.
 - `texts` writes the texts of one branch to a JSON file, frame by frame. Change the `content` of the texts to fix, then send the same file back with `--send`. It reads the original branch, or a language branch with `--locale <code>`, which is how a translation gets corrected.
+- `add-frame` adds one frame at the end of a project that already exists, from a new capture, with its headline (18 characters at most), an optional `--subhead` (23 at most), and one sentence on what is drawn (`--illustration`). It writes `frame-<index>.md` for the new frame, which is then drawn and sent with `preview` and `frame` like any other. Every frame of the project is drawn before one is added, and a project holds 10 screenshots at most. Once the new frame is drawn, it is also added to every language of the project, and `frame` names those languages.
+- `remove-frame <index>` removes one frame from a project that already exists, with its texts and its capture, in every language. The frames after it move down by one, so the frame files of the folder are written again with the new numbers. It takes `--dir`, or `--project <id>` with no folder. A removed frame cannot be restored.
 
 `STORESCREENSHOT_TOKEN` overrides the saved token, and `STORESCREENSHOT_API_URL` points the CLI at another server. The commands the CLI prints then start with that variable, so they reach the same server when pasted.
 

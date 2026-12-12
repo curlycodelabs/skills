@@ -21,6 +21,7 @@ interface FrameAccepted {
   rejection: string;
   warning: string;
   isLocked: boolean;
+  languageBranches: { branchId: string; locale: string | null }[];
 }
 
 async function readSvg(path: string, layer: string): Promise<string> {
@@ -131,6 +132,20 @@ export async function frame(argv: string[]): Promise<void> {
 
   if (body.isFallback && body.rejection) {
     console.log(`Reason of the last refusal: ${body.rejection}`);
+  }
+
+  const languages = (body.languageBranches ?? []).map(({ branchId, locale }) => locale ?? branchId);
+
+  if (languages.length > 0) {
+    const { projectId } = workspace;
+    const screenshotIndex = workspace.frames?.[frameIndex]?.screenshotIndex ?? frameIndex;
+
+    console.log(
+      `Frame ${frameIndex} was also added to these languages, with the texts and the capture of the original: ${languages.join(', ')}.`,
+    );
+    console.log(
+      `For each of them, write its texts in that language: run "${CLI_COMMAND} texts --project ${projectId} --locale <code> --file <file>", change the content of the texts of frame ${frameIndex}, then run the same command with --send. When the app is translated, send the capture retaken in that language: ${CLI_COMMAND} captures --project ${projectId} --locale <code> ${screenshotIndex}=<file>`,
+    );
   }
 
   console.log(
