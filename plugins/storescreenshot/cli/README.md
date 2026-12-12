@@ -26,6 +26,8 @@ npx -y @curlycode/storescreenshot@latest brief --dir <folder>
 npx -y @curlycode/storescreenshot@latest preview 0 --dir <folder>
 npx -y @curlycode/storescreenshot@latest frame 0 --dir <folder>
 npx -y @curlycode/storescreenshot@latest status --dir <folder>
+npx -y @curlycode/storescreenshot@latest captures --project <id> 1=<folder>/2-detail.png
+npx -y @curlycode/storescreenshot@latest texts --project <id> --locale fr --file <folder>/texts-fr.json
 ```
 
 - `login` opens StoreScreenshot in the browser. Sign in, or sign up for free, and click Authorize. The token is saved to `~/.config/storescreenshot/token`. On a machine without a browser, create a token in Settings, Agents, and pipe it to `login --token-stdin`.
@@ -35,6 +37,8 @@ npx -y @curlycode/storescreenshot@latest status --dir <folder>
 - `preview <index>` renders the drawing of one frame to `<folder>/frame-<index>-preview.png`, under the device (a phone, or a tablet for an iPad project) with its screenshot and with the headline band outlined, so the agent looks at its work before sending it. It runs on the machine, with the first renderer it finds: `rsvg-convert`, `sips` (built into macOS), `magick`, or `inkscape`. Without one, it leaves the composed `frame-<index>-preview.svg` to open in a browser.
 - `frame <index>` sends the drawing of one frame: `<folder>/frame-<index>-back.svg`, and `frame-<index>-side.svg` when the frame asks for one. A refused drawing comes back with its reason. Sending a frame that is already ready adds a new version of it, and `--note` labels that version in the studio.
 - `status` lists what is left to draw and writes the instruction files again, to resume a run. With `--project <id>` it loads an existing project into an empty folder, to redraw one of its frames.
+- `captures` replaces app captures inside the devices of a project that already exists, so a set is updated in place when the app changed, with no new project. Each file is passed as `<index>=<file>`, where the first screenshot is 0, or every file with no index to replace them all. It works on the original branch, or on a language branch with `--locale <code>` (or `--branch <id>`). The layout, the texts, and the drawings stay as they are.
+- `texts` writes the texts of one branch to a JSON file, frame by frame. Change the `content` of the texts to fix, then send the same file back with `--send`. It reads the original branch, or a language branch with `--locale <code>`, which is how a translation gets corrected.
 
 `STORESCREENSHOT_TOKEN` overrides the saved token, and `STORESCREENSHOT_API_URL` points the CLI at another server. The commands the CLI prints then start with that variable, so they reach the same server when pasted.
 

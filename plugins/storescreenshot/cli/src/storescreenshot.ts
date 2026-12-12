@@ -4,12 +4,14 @@ import { readFile } from 'node:fs/promises';
 import { me } from './account.js';
 import { API_URL, CLI_COMMAND, IS_DEFAULT_API_URL, SETUP_GUIDE_URL, fail } from './api.js';
 import { brief } from './brief.js';
+import { captures } from './captures.js';
 import { frame } from './frame.js';
 import { login } from './login.js';
 import { preview } from './preview.js';
 import { send } from './send.js';
 import { start } from './start.js';
 import { status } from './status.js';
+import { texts } from './texts.js';
 
 async function version(): Promise<void> {
   const packageJson: { version: string } = JSON.parse(
@@ -27,6 +29,8 @@ const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
   ['preview', (argv) => preview(argv)],
   ['frame', (argv) => frame(argv)],
   ['status', (argv) => status(argv)],
+  ['captures', (argv) => captures(argv)],
+  ['texts', (argv) => texts(argv)],
   ['send', (argv) => send(argv)],
   ['--version', () => version()],
 ]);
@@ -44,6 +48,10 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
                             Send <folder>/frame-<index>-back.svg (and -side.svg) as the drawing of a frame
   status --dir <folder> [--project <id>]
                             Show what is left to draw, or load an existing project into the folder
+  captures --project <id> [--locale <code>] <index>=<file>...
+                            Replace captures of an existing project, on its original branch or a language branch
+  texts --project <id> [--locale <code>] --file <file> [--send]
+                            Write the texts of a branch to a JSON file, or send that file back with --send
 
 Full guide for coding agents: ${SETUP_GUIDE_URL}`;
 
