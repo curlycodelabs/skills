@@ -15,7 +15,7 @@ interface ProjectStarted {
   projectId: string;
   format?: string;
   studioUrl: string;
-  agent: { modelStatus: string; warning?: string; brief: BriefRequest };
+  agent: { modelStatus: string; warning?: string; captureWarning?: string; brief: BriefRequest };
 }
 
 export async function start(argv: string[]): Promise<void> {
@@ -104,6 +104,10 @@ export async function start(argv: string[]): Promise<void> {
 
   if (run.warning) {
     console.log(`Warning: ${run.warning}`);
+  }
+
+  if (run.captureWarning) {
+    console.log(`Warning: ${run.captureWarning}`);
   }
 
   console.log(

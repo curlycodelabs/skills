@@ -13,6 +13,7 @@ interface CapturesReplaced {
   capturesReplaced: number;
   branchesUpdated: string[];
   studioUrl: string;
+  captureWarning?: string;
   next: string;
 }
 
@@ -123,6 +124,10 @@ export async function captures(argv: string[]): Promise<void> {
 
   if (!body.locale && !branch.branchId) {
     await updateLocalCaptures(values.dir, projectId, files);
+  }
+
+  if (body.captureWarning) {
+    console.log(`Warning: ${body.captureWarning}`);
   }
 
   if (body.next) {

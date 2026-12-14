@@ -21,6 +21,7 @@ interface FrameAdded {
   frameIndex: number;
   framesTotal: number;
   frame: FrameInstructions;
+  captureWarning?: string;
 }
 
 interface FrameRemoved {
@@ -104,6 +105,11 @@ export async function addFrame(argv: string[]): Promise<void> {
   console.log(
     `Frame ${frameIndex} is added at the end of project ${workspace.projectId}, which now has ${body.framesTotal} frames. It is not drawn yet, and the frames already drawn did not change.`,
   );
+
+  if (body.captureWarning) {
+    console.log(`Warning: ${body.captureWarning}`);
+  }
+
   console.log(
     `Next: read ${framePaths(dir, frameIndex).instructions}, open the screenshot it names, write the SVG layers it asks for, look at them with "${CLI_COMMAND} preview ${frameIndex} --dir ${dir}", then run: ${CLI_COMMAND} frame ${frameIndex} --dir ${dir}`,
   );
