@@ -19,7 +19,7 @@ Nothing to install. The agent follows the guide and runs the [`@curlycode/stores
 3. It writes the copy and draws the backdrop of each screenshot. StoreScreenshot lays out the phone, the fonts, and the texts.
 4. You open the set in the browser studio, edit what you want, and export it at the exact App Store and Google Play sizes.
 
-Designing is free, and the first 2 screenshots of each set are visible for free. The one-time StoreScreenshot license shows the others and adds export and translations. There is no subscription.
+Designing is free, and the first 3 screenshots of each set are visible for free. The one-time StoreScreenshot license shows the others and adds export and translations. There is no subscription.
 
 In Claude Code, the [storescreenshot plugin](plugins/storescreenshot) adds a `/storescreenshot` command. For an agent that connects through MCP, see the [StoreScreenshot MCP server](https://storescreenshot.app/mcp-server?utm_source=github&utm_medium=readme).
 
