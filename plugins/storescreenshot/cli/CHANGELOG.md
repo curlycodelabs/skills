@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.4.0...storescreenshot-cli-v1.4.1) (2026-12-18)
+
+### Bug Fixes
+
+* **storescreenshot-cli:** print the capture warning of start, captures, and add-frame ([f649e71](https://github.com/curlycodelabs/skills/commit/f649e7151e8a49b27572e835ee1a6d06e36d54c4))
+* **storescreenshot-cli:** say that the first 3 screenshots are visible without the license ([cdc6206](https://github.com/curlycodelabs/skills/commit/cdc62060e1df1327deec06c625a741b7c9babab0))
+
 ## [1.4.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.3.2...storescreenshot-cli-v1.4.0) (2026-12-12)
 
 ### Features
