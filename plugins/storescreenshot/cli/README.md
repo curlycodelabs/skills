@@ -22,6 +22,7 @@ Every command of a run takes `--dir`, a working folder outside your project that
 npx -y @curlycode/storescreenshot@latest login
 npx -y @curlycode/storescreenshot@latest me
 npx -y @curlycode/storescreenshot@latest listing --store app-store --bundle-id com.example.app
+npx -y @curlycode/storescreenshot@latest rules --dir <folder> --screenshots 5 --language en
 npx -y @curlycode/storescreenshot@latest start --dir <folder> --app-name "My App" --description-file <folder>/description.txt --language en --agent "Claude Code" --model "<model>" <folder>/1-home.png <folder>/2-detail.png
 npx -y @curlycode/storescreenshot@latest brief --dir <folder>
 npx -y @curlycode/storescreenshot@latest preview 0 --dir <folder>
@@ -40,6 +41,7 @@ npx -y @curlycode/storescreenshot@latest ship --confirm <uploadId>
 - `login` opens StoreScreenshot in the browser. Sign in, or sign up for free, and click Authorize. The token is saved to `~/.config/storescreenshot/token`. On a machine without a browser, create a token in Settings, Agents, and pipe it to `login --token-stdin`.
 - `me` shows the signed-in account, whether it has the lifetime license, and which stores are connected.
 - `listing` reads the store listing of an app, by its `--bundle-id` or `--package-name`: whether it exists, and its languages. It needs no store key. With a connected store the answer is exact. Without one it comes from the public page, which gives the primary language on the App Store as a strong guess, and only the existence of the app on Google Play.
+- `rules` writes `brief-rules.md` in the folder: the rules of the brief for that number of screenshots, before the project exists, so an agent can draft the texts and the art direction while the app builds.
 - `start` creates the project from the screenshots, in gallery order, with the name of the agent and of the model that will draw. It writes `brief-instructions.md` in the folder and prints the studio link. The screenshots are portrait captures of one device: phone captures make a phone project, tablet captures make an iPad project, and `start` says so. A mix of the two, or a landscape capture, is refused. `--language <code>` says which language the set is in: the texts are written in it, and the set goes to that language of the listing.
 - `brief` sends `<folder>/brief.json`, the brief the agent wrote from those instructions. A refusal lists the fields to fix. On success it writes one `frame-<index>.md` per frame, with the drawing instructions, and says when a callout is not shown and why.
 - `preview <index>` renders the drawing of one frame to `<folder>/frame-<index>-preview.png`, under the device (a phone, or a tablet for an iPad project) with its screenshot and with the headline band outlined, so the agent looks at its work before sending it. It runs on the machine, with the first renderer it finds: `rsvg-convert`, `sips` (built into macOS), `magick`, or `inkscape`. Without one, it leaves the composed `frame-<index>-preview.svg` to open in a browser.

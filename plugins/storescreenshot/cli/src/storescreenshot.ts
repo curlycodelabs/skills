@@ -11,6 +11,7 @@ import { addFrame, removeFrame } from './frames.js';
 import { listing } from './listing.js';
 import { login } from './login.js';
 import { preview } from './preview.js';
+import { rules } from './rules.js';
 import { send } from './send.js';
 import { ship } from './ship.js';
 import { start } from './start.js';
@@ -30,6 +31,7 @@ const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
   ['login', (argv) => login(argv)],
   ['me', () => me()],
   ['listing', (argv) => listing(argv)],
+  ['rules', (argv) => rules(argv)],
   ['start', (argv) => start(argv)],
   ['brief', (argv) => brief(argv)],
   ['preview', (argv) => preview(argv)],
@@ -52,6 +54,8 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
   me                        Show the account and its license
   listing --store app-store|google-play --bundle-id <id> | --package-name <id>
                             Read the store listing: whether it exists and its languages
+  rules --dir <folder> --screenshots <count> [--language <code>] [--device phone|tablet]
+                            Write the rules of the brief in the folder, to draft it before the captures exist
   start --dir <folder> --app-name <name> --description-file <file> [--language <code>] --agent <agent> --model <model> <screenshots...>
                             Create the project and write the brief instructions in the folder
   brief --dir <folder>      Send <folder>/brief.json and write the instructions of each frame
