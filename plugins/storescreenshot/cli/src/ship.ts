@@ -78,8 +78,9 @@ async function previewStore(options: PreviewOptions): Promise<void> {
   const upload = await waitWhile(created, ['rendering']);
 
   if (upload.status !== 'previewed') {
-    printResult(upload);
-    return;
+    fail(
+      `The preview failed and nothing reached the store. ${upload.error ?? ''} Fix it, then run the ship command again for a new preview.`,
+    );
   }
 
   const folder = previewFolder(dir, upload);
