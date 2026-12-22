@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.5.0...storescreenshot-cli-v1.5.1) (2026-12-22)
+
+### Bug Fixes
+
+* **storescreenshot-cli:** ask for a new preview when a store preview fails ([f662498](https://github.com/curlycodelabs/skills/commit/f6624982a5ba8f3abacff9821cad45d83ad17b78))
+
 ## [1.5.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.4.1...storescreenshot-cli-v1.5.0) (2026-12-22)
 
 ### Features
