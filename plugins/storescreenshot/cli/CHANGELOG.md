@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.6.0...storescreenshot-cli-v1.7.0) (2026-12-22)
+
+### Features
+
+* **storescreenshot-cli:** say what changed in a brief or a translation, and show the plan of a waiting preview ([5d40d4f](https://github.com/curlycodelabs/skills/commit/5d40d4f0d6d5c7da365347d326955b3bd56ee5c9))
+
 ## [1.6.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.5.1...storescreenshot-cli-v1.6.0) (2026-12-22)
 
 ### Features
