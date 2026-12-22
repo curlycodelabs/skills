@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.4.1...storescreenshot-cli-v1.5.0) (2026-12-22)
+
+### Features
+
+* **storescreenshot-cli:** send a finished set to app store connect or google play ([f85bd66](https://github.com/curlycodelabs/skills/commit/f85bd66ce797beb24c735b35bd63c6a0c7a79e58))
+
 ## [1.4.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.4.0...storescreenshot-cli-v1.4.1) (2026-12-18)
 
 ### Bug Fixes
