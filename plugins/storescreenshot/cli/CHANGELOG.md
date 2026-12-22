@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.5.1...storescreenshot-cli-v1.6.0) (2026-12-22)
+
+### Features
+
+* **storescreenshot-cli:** read a store listing, add a language and connect a store from the terminal ([6b20001](https://github.com/curlycodelabs/skills/commit/6b20001f1e8cdad42325a9288bd0aef20bcd1351))
+
 ## [1.5.1](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.5.0...storescreenshot-cli-v1.5.1) (2026-12-22)
 
 ### Bug Fixes
