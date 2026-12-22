@@ -15,6 +15,7 @@ import {
 interface BriefAccepted {
   projectName: string;
   frames: FrameInstructions[];
+  notes?: string[];
 }
 
 async function readBrief(path: string): Promise<unknown> {
@@ -60,6 +61,11 @@ export async function brief(argv: string[]): Promise<void> {
 
   console.log(`Brief accepted. ${body.frames.length} frames to draw:`);
   console.log(describeFrames(dir, body.frames).join('\n'));
+
+  if (body.notes?.length) {
+    console.log(`Accepted, with a change:\n${body.notes.map((note) => `- ${note}`).join('\n')}`);
+  }
+
   console.log(
     `Next: draw the frames one by one. For each frame, read its instructions file, open the screenshot it names, write the SVG layers it asks for, look at them with "${CLI_COMMAND} preview <index> --dir ${dir}" and fix what reads badly, then run: ${CLI_COMMAND} frame <index> --dir ${dir}`,
   );

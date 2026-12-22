@@ -284,6 +284,6 @@ export async function preview(argv: string[]): Promise<void> {
 
   console.log(`Preview of frame ${frameIndex}: ${paths.preview}`);
   console.log(
-    `Open it and look at it before you send the frame. It shows your layers under the device with its screenshot, and the headline band as a dashed red outline, which the final frame does not have. The text is set in a stand-in font, so only its alignment and its band are exact.${layout.callout ? ' The dashed blue box is the callout, a piece of the screenshot enlarged over the device: it hides what you draw under it.' : ''} On a frame with a SIDE layer, the gray wings are the neighbor frames with their devices.`,
+    `Open it and look at it before you send the frame. It shows your layers under the device with its screenshot, and the headline band as a dashed red outline, which the final frame does not have. The text is set in a stand-in font, and the subhead may sit on a colored tag in the final frame, so only the alignment and the band are exact.${layout.callout ? ' The dashed blue box is the callout, a piece of the screenshot enlarged over the device: it hides what you draw under it.' : ''} On a frame with a SIDE layer, the gray wings are the neighbor frames with their devices.`,
   );
 }

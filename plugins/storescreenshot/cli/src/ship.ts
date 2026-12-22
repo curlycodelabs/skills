@@ -57,10 +57,17 @@ async function parseStores(value: string | undefined): Promise<Store[]> {
   return [store];
 }
 
+async function showPlan(upload: StoreUpload, dir: string | undefined): Promise<void> {
+  const folder = previewFolder(dir, upload);
+
+  await downloadPreviews(folder, upload);
+  printPlan(upload, folder);
+}
+
 async function previewStore(options: PreviewOptions): Promise<void> {
   const { projectId, store, bundleId, packageName, mode, locales, language, dir } = options;
 
-  console.log(`Rendering the screenshots for ${store}...`);
+  console.log(`Rendering the screenshots for ${store}. Each language takes about a minute...`);
 
   const created = requireUpload(
     await request<StoreUpload>(`/api/v1/projects/${projectId}/store-uploads`, {
@@ -85,10 +92,7 @@ async function previewStore(options: PreviewOptions): Promise<void> {
     );
   }
 
-  const folder = previewFolder(dir, upload);
-
-  await downloadPreviews(folder, upload);
-  printPlan(upload, folder);
+  await showPlan(upload, dir);
 }
 
 async function sendUpload(uploadId: string, path: 'send' | 'retry'): Promise<void> {
@@ -105,8 +109,15 @@ async function sendUpload(uploadId: string, path: 'send' | 'retry'): Promise<voi
   printResult(await waitUntilFinished(upload));
 }
 
-async function followUpload(uploadId: string): Promise<void> {
-  const upload = requireUpload(await request<StoreUpload>(`/api/v1/store-uploads/${uploadId}`));
+async function followUpload(uploadId: string, dir: string | undefined): Promise<void> {
+  const current = requireUpload(await request<StoreUpload>(`/api/v1/store-uploads/${uploadId}`));
+  const upload = await waitWhile(current, ['rendering']);
+
+  if (upload.status === 'previewed') {
+    console.log('Nothing was sent yet: this upload is a preview that waits for the yes of the user.');
+    await showPlan(upload, dir);
+    return;
+  }
 
   printResult(await waitUntilFinished(upload));
 }
@@ -140,7 +151,7 @@ export async function ship(argv: string[]): Promise<void> {
   }
 
   if (values.status) {
-    await followUpload(values.status);
+    await followUpload(values.status, values.dir);
     return;
   }
 

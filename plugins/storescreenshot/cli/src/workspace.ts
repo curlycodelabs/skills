@@ -54,6 +54,7 @@ export interface FrameInstructions {
   layout?: FrameLayout;
   current?: { backSvgUrl: string; sideSvgUrl?: string };
   isLocked?: boolean;
+  calloutNote?: string;
 }
 
 const WORKSPACE_FILE = 'project.json';
@@ -252,6 +253,7 @@ async function writeFrame(
         ]
       : []),
     `Then send the frame: ${CLI_COMMAND} frame ${frame.frameIndex} --dir ${dir}`,
+    ...(frame.calloutNote ? [`Note: ${frame.calloutNote}`] : []),
     '',
     ...(await describeCurrent(dir, frame)),
     '---',

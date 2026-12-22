@@ -42,6 +42,8 @@ const POLL_INTERVAL_MS = 3000;
 
 const POLL_LIMIT_MS = 15 * 60 * 1000;
 
+const PROGRESS_INTERVAL_MS = 15 * 1000;
+
 const FINISHED = ['done', 'partial', 'failed', 'expired'];
 
 function wait(ms: number): Promise<void> {
@@ -64,6 +66,7 @@ async function fetchUpload(uploadId: string): Promise<StoreUpload> {
 
 export async function waitWhile(upload: StoreUpload, statuses: string[]): Promise<StoreUpload> {
   const startedAt = Date.now();
+  let lastProgressAt = startedAt;
   let current = upload;
 
   while (statuses.includes(current.status)) {
@@ -71,6 +74,11 @@ export async function waitWhile(upload: StoreUpload, statuses: string[]): Promis
       fail(
         `Still ${current.status} after 15 minutes. Follow it later with: ${CLI_COMMAND} ship --status ${current.uploadId}`,
       );
+    }
+
+    if (Date.now() - lastProgressAt >= PROGRESS_INTERVAL_MS) {
+      lastProgressAt = Date.now();
+      console.log(`Still ${current.status}, ${Math.round((lastProgressAt - startedAt) / 1000)} s so far...`);
     }
 
     await wait(POLL_INTERVAL_MS);
@@ -130,6 +138,19 @@ export async function downloadPreviews(folder: string, upload: StoreUpload): Pro
   }
 }
 
+function describeExpiry(expiresAt: string): string {
+  const date = new Date(expiresAt);
+
+  if (Number.isNaN(date.getTime())) {
+    return `The preview expires at ${expiresAt}.`;
+  }
+
+  const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const minutes = Math.max(0, Math.round((date.getTime() - Date.now()) / 60000));
+
+  return `The preview expires at ${time} on this machine's clock, in ${minutes} minutes. After that, run the same ship command again for a new one.`;
+}
+
 export function printPlan(upload: StoreUpload, folder: string): void {
   const storeLabel = STORE_LABELS[upload.store];
   const version = upload.version ? ` version ${upload.version}` : '';
@@ -154,7 +175,7 @@ export function printPlan(upload: StoreUpload, folder: string): void {
 
   console.log(`Preview images: ${folder}`);
   console.log(upload.reviewNote);
-  console.log(`The preview expires at ${upload.expiresAt}.`);
+  console.log(describeExpiry(upload.expiresAt));
   console.log(
     `Show the user these images and this plan, ask "Send these to ${storeLabel}?", and only after their yes run: ${CLI_COMMAND} ship --confirm ${upload.uploadId}`,
   );
