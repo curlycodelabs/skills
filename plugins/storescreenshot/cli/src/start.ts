@@ -15,6 +15,7 @@ interface ProjectStarted {
   projectId: string;
   format?: string;
   studioUrl: string;
+  language?: string | null;
   agent: { modelStatus: string; warning?: string; captureWarning?: string; brief: BriefRequest };
 }
 
@@ -29,12 +30,13 @@ export async function start(argv: string[]): Promise<void> {
       description: { type: 'string' },
       agent: { type: 'string' },
       model: { type: 'string' },
+      language: { type: 'string' },
     },
   });
 
   const dir = requireDir(values.dir);
   const appName = values['app-name'];
-  const { agent, model } = values;
+  const { agent, model, language } = values;
 
   if (!appName) {
     fail('Missing --app-name.');
@@ -68,7 +70,7 @@ export async function start(argv: string[]): Promise<void> {
 
   const response = await request<ProjectStarted>('/api/v1/projects', {
     method: 'POST',
-    body: JSON.stringify({ appName, prompt, screenshots, source: 'cli', agent, model }),
+    body: JSON.stringify({ appName, prompt, screenshots, source: 'cli', agent, model, language }),
   });
 
   const { status, body } = response;
@@ -95,6 +97,10 @@ export async function start(argv: string[]): Promise<void> {
 
   console.log(`Project ${projectId} created. Nothing is drawn yet: you design it.`);
   console.log(`Studio link: ${studioUrl}`);
+
+  if (body.language) {
+    console.log(`Language of the original: ${body.language}. Write every text of the brief in it.`);
+  }
 
   if (format === 'tablet') {
     console.log(

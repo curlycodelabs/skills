@@ -5,8 +5,10 @@ import { me } from './account.js';
 import { API_URL, CLI_COMMAND, IS_DEFAULT_API_URL, SETUP_GUIDE_URL, fail } from './api.js';
 import { brief } from './brief.js';
 import { captures } from './captures.js';
+import { connect } from './connect.js';
 import { frame } from './frame.js';
 import { addFrame, removeFrame } from './frames.js';
+import { listing } from './listing.js';
 import { login } from './login.js';
 import { preview } from './preview.js';
 import { send } from './send.js';
@@ -14,6 +16,7 @@ import { ship } from './ship.js';
 import { start } from './start.js';
 import { status } from './status.js';
 import { texts } from './texts.js';
+import { translate } from './translate.js';
 
 async function version(): Promise<void> {
   const packageJson: { version: string } = JSON.parse(
@@ -26,6 +29,7 @@ async function version(): Promise<void> {
 const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
   ['login', (argv) => login(argv)],
   ['me', () => me()],
+  ['listing', (argv) => listing(argv)],
   ['start', (argv) => start(argv)],
   ['brief', (argv) => brief(argv)],
   ['preview', (argv) => preview(argv)],
@@ -33,9 +37,11 @@ const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
   ['status', (argv) => status(argv)],
   ['captures', (argv) => captures(argv)],
   ['texts', (argv) => texts(argv)],
+  ['translate', (argv) => translate(argv)],
   ['add-frame', (argv) => addFrame(argv)],
   ['remove-frame', (argv) => removeFrame(argv)],
   ['send', (argv) => send(argv)],
+  ['connect', (argv) => connect(argv)],
   ['ship', (argv) => ship(argv)],
   ['--version', () => version()],
 ]);
@@ -44,7 +50,9 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
 
   login [--token-stdin]     Connect your StoreScreenshot account
   me                        Show the account and its license
-  start --dir <folder> --app-name <name> --description-file <file> --agent <agent> --model <model> <screenshots...>
+  listing --store app-store|google-play --bundle-id <id> | --package-name <id>
+                            Read the store listing: whether it exists and its languages
+  start --dir <folder> --app-name <name> --description-file <file> [--language <code>] --agent <agent> --model <model> <screenshots...>
                             Create the project and write the brief instructions in the folder
   brief --dir <folder>      Send <folder>/brief.json and write the instructions of each frame
   preview <index> --dir <folder>
@@ -57,11 +65,15 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
                             Replace captures of an existing project, on its original branch or a language branch
   texts --project <id> [--locale <code>] --file <file> [--send]
                             Write the texts of a branch to a JSON file, or send that file back with --send
+  translate --locale <code> --dir <folder> | --project <id>
+                            Add a language to a project, with its texts translated
   add-frame --dir <folder> --capture <file> --headline <text> [--subhead <text>] --illustration <text>
                             Add a frame at the end of an existing project, then draw it like any other frame
   remove-frame <index> --dir <folder> | --project <id>
                             Remove a frame from an existing project, in every language
-  ship --store app-store|google-play|all [--bundle-id <id>] [--package-name <id>] [--mode replace|append] [--locales <codes>] --dir <folder> | --project <id>
+  connect --key-file <path> [--issuer-id <id>] [--key-id <id>]
+                            Connect App Store Connect (.p8) or Google Play (.json) from the key file, without showing it
+  ship --store app-store|google-play|all [--bundle-id <id>] [--package-name <id>] [--mode replace|append] [--locales <codes>] [--language <code>] --dir <folder> | --project <id>
                             Render the screenshots for a store, download the preview, and print the plan to show the user
   ship --confirm <uploadId>  Send a previewed upload to the store, after the user said yes, and follow it
   ship --retry <uploadId>    Send again only the languages that failed

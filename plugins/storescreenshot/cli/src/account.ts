@@ -47,7 +47,7 @@ export async function me(): Promise<void> {
     console.log(
       stores.length > 0
         ? `Connected stores: ${stores.join(', ')}. The ship command can send the screenshots there.`
-        : `Connected stores: none. Connecting App Store Connect or Google Play in Settings, Stores (${API_URL}/settings/stores) lets the ship command send the screenshots there.`,
+        : `Connected stores: none. The ship command can send the screenshots to App Store Connect or Google Play once one is connected, with the connect command or in Settings, Stores (${API_URL}/settings/stores).`,
     );
   }
 

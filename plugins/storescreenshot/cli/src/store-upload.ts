@@ -33,6 +33,7 @@ export interface StoreUpload {
   reviewNote: string;
   expiresAt: string;
   error: string | null;
+  languageNote?: string | null;
   locales: UploadLocale[];
   skipped: { storeLocale: string; reason: string }[];
 }
@@ -145,6 +146,10 @@ export function printPlan(upload: StoreUpload, folder: string): void {
 
   for (const skip of upload.skipped) {
     console.log(`  ${skip.storeLocale}: skipped, ${skip.reason}`);
+  }
+
+  if (upload.languageNote) {
+    console.log(`Note: ${upload.languageNote}`);
   }
 
   console.log(`Preview images: ${folder}`);

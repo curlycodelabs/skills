@@ -22,6 +22,7 @@ interface PreviewOptions {
   packageName: string | undefined;
   mode: string | undefined;
   locales: string[] | undefined;
+  language: string | undefined;
   dir: string | undefined;
 }
 
@@ -35,7 +36,7 @@ async function connectedStores(): Promise<Store[]> {
 
   if (stores.length === 0) {
     fail(
-      'No store is connected to this StoreScreenshot account. The user connects one in Settings, Stores, in the browser. Never ask them for a store key in the chat.',
+      'No store is connected to this StoreScreenshot account. Connect one with the connect command, from the path of the key file, or let the user do it in Settings, Stores, in the browser. Never read the key file or ask for its content.',
     );
   }
 
@@ -57,7 +58,7 @@ async function parseStores(value: string | undefined): Promise<Store[]> {
 }
 
 async function previewStore(options: PreviewOptions): Promise<void> {
-  const { projectId, store, bundleId, packageName, mode, locales, dir } = options;
+  const { projectId, store, bundleId, packageName, mode, locales, language, dir } = options;
 
   console.log(`Rendering the screenshots for ${store}...`);
 
@@ -70,6 +71,7 @@ async function previewStore(options: PreviewOptions): Promise<void> {
         packageName: store === 'google-play' ? packageName : undefined,
         mode,
         locales,
+        language,
         source: 'cli',
       }),
     }),
@@ -118,6 +120,7 @@ export async function ship(argv: string[]): Promise<void> {
       'package-name': { type: 'string' },
       mode: { type: 'string' },
       locales: { type: 'string' },
+      language: { type: 'string' },
       dir: { type: 'string' },
       project: { type: 'string' },
       confirm: { type: 'string' },
@@ -157,6 +160,7 @@ export async function ship(argv: string[]): Promise<void> {
       packageName: values['package-name'],
       mode: values.mode,
       locales,
+      language: values.language,
       dir: values.dir,
     });
   }
