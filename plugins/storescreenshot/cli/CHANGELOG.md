@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.7.0...storescreenshot-cli-v1.8.0) (2026-12-22)
+
+### Features
+
+* **storescreenshot-cli:** print the rules of the brief before the project exists, so an agent drafts it while the app builds ([273ca5c](https://github.com/curlycodelabs/skills/commit/273ca5cbb4b015d2fff763cb6f9d712d2639fb30))
+
 ## [1.7.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.6.0...storescreenshot-cli-v1.7.0) (2026-12-22)
 
 ### Features
