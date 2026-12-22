@@ -5,7 +5,13 @@ interface Account {
   emailVerified: boolean;
   hasLicense: boolean;
   screenshotCredits: number;
+  stores?: { store: string; lastError: string | null }[];
 }
+
+const STORE_NAMES: Record<string, string> = {
+  'app-store': 'App Store Connect',
+  'google-play': 'Google Play',
+};
 
 const PRICING_URL = `${API_URL}/pricing`;
 
@@ -31,6 +37,18 @@ export async function me(): Promise<void> {
 
   if (body.hasLicense === undefined && body.screenshotCredits !== undefined) {
     console.log(`Screenshot credits left: ${body.screenshotCredits}`);
+  }
+
+  if (body.stores !== undefined) {
+    const stores = body.stores.map(({ store, lastError }) =>
+      lastError ? `${STORE_NAMES[store] ?? store} (needs a new key: ${lastError})` : (STORE_NAMES[store] ?? store),
+    );
+
+    console.log(
+      stores.length > 0
+        ? `Connected stores: ${stores.join(', ')}. The ship command can send the screenshots there.`
+        : `Connected stores: none. Connecting App Store Connect or Google Play in Settings, Stores (${API_URL}/settings/stores) lets the ship command send the screenshots there.`,
+    );
   }
 
   if (!body.emailVerified) {

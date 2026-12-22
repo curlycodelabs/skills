@@ -10,6 +10,7 @@ import { addFrame, removeFrame } from './frames.js';
 import { login } from './login.js';
 import { preview } from './preview.js';
 import { send } from './send.js';
+import { ship } from './ship.js';
 import { start } from './start.js';
 import { status } from './status.js';
 import { texts } from './texts.js';
@@ -35,6 +36,7 @@ const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
   ['add-frame', (argv) => addFrame(argv)],
   ['remove-frame', (argv) => removeFrame(argv)],
   ['send', (argv) => send(argv)],
+  ['ship', (argv) => ship(argv)],
   ['--version', () => version()],
 ]);
 
@@ -59,6 +61,11 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
                             Add a frame at the end of an existing project, then draw it like any other frame
   remove-frame <index> --dir <folder> | --project <id>
                             Remove a frame from an existing project, in every language
+  ship --store app-store|google-play|all [--bundle-id <id>] [--package-name <id>] [--mode replace|append] [--locales <codes>] --dir <folder> | --project <id>
+                            Render the screenshots for a store, download the preview, and print the plan to show the user
+  ship --confirm <uploadId>  Send a previewed upload to the store, after the user said yes, and follow it
+  ship --retry <uploadId>    Send again only the languages that failed
+  ship --status <uploadId>   Follow an upload that is still sending
 
 Full guide for coding agents: ${SETUP_GUIDE_URL}`;
 
