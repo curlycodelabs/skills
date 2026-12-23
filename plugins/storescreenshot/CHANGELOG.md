@@ -1,3 +1,9 @@
+## [0.5.1](https://github.com/curlystudio/skills/compare/storescreenshot-v0.5.0...storescreenshot-v0.5.1) (2026-12-23)
+
+### Documentation
+
+* point the install commands and manifests at curlystudio, since the github organization was renamed and the old name is free for anyone to take ([9219255](https://github.com/curlystudio/skills/commit/9219255e30b14099b2585e86866a3b5baf4fa7cc))
+
 ## [0.5.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-v0.4.2...storescreenshot-v0.5.0) (2026-12-23)
 
 ### Features
