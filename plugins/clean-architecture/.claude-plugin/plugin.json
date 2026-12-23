@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Architectural principles for boundaries, dependency direction and system structure, distilled from Clean Architecture.",
   "author": {
-    "name": "CurlyCode Labs",
-    "url": "https://github.com/curlycodelabs"
+    "name": "Curly Studio",
+    "url": "https://github.com/curlystudio"
   },
   "license": "MIT"
 }

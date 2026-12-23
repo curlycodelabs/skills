@@ -1,6 +1,6 @@
 # App Store screenshots from your coding agent
 
-CurlyCode skills is the library of coding agent skills by [CurlyCode Labs](https://github.com/curlycodelabs). Its main skill turns your iOS or Android app into App Store and Google Play screenshots with [StoreScreenshot](https://storescreenshot.app/?utm_source=github&utm_medium=readme), the app store screenshot generator: your agent runs the app in the simulator, captures the screens that sell it, and designs the set itself.
+CurlyCode skills is the library of coding agent skills by [Curly Studio](https://github.com/curlystudio). Its main skill turns your iOS or Android app into App Store and Google Play screenshots with [StoreScreenshot](https://storescreenshot.app/?utm_source=github&utm_medium=readme), the app store screenshot generator: your agent runs the app in the simulator, captures the screens that sell it, and designs the set itself.
 
 [![App Store screenshots made by your coding agent with StoreScreenshot](https://storescreenshot.app/og.png)](https://storescreenshot.app/?utm_source=github&utm_medium=readme)
 
@@ -28,10 +28,10 @@ In Claude Code, the [storescreenshot plugin](plugins/storescreenshot) adds a `/s
 In your terminal:
 
 ```bash
-claude plugin marketplace add curlycodelabs/skills
+claude plugin marketplace add curlystudio/skills
 ```
 
-Or inside Claude Code: `/plugin marketplace add curlycodelabs/skills`. Then install any plugin below with `claude plugin install <name>@curlycode` (or `/plugin install <name>@curlycode`, in its own message), and just ask Claude for what you need.
+Or inside Claude Code: `/plugin marketplace add curlystudio/skills`. Then install any plugin below with `claude plugin install <name>@curlycode` (or `/plugin install <name>@curlycode`, in its own message), and just ask Claude for what you need.
 
 ## Plugins
 

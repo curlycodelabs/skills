@@ -5,7 +5,7 @@ Actionable principles for writing, refactoring and debugging code, distilled fro
 ## Claude Code plugin
 
 ```bash
-claude plugin marketplace add curlycodelabs/skills
+claude plugin marketplace add curlystudio/skills
 claude plugin install code-principles@curlycode
 ```
 

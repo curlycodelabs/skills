@@ -17,7 +17,7 @@ Nothing to install. The agent follows the guide and runs the [`@curlycode/stores
 For a `/storescreenshot` command in Claude Code, install the plugin from the CurlyCode library:
 
 ```bash
-claude plugin marketplace add curlycodelabs/skills
+claude plugin marketplace add curlystudio/skills
 claude plugin install storescreenshot@curlycode
 ```
 

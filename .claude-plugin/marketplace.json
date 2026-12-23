@@ -1,11 +1,11 @@
 {
   "name": "curlycode",
   "owner": {
-    "name": "CurlyCode Labs",
-    "url": "https://github.com/curlycodelabs"
+    "name": "Curly Studio",
+    "url": "https://github.com/curlystudio"
   },
   "metadata": {
-    "description": "Claude Code plugins by CurlyCode Labs."
+    "description": "Claude Code plugins by Curly Studio."
   },
   "plugins": [
     {

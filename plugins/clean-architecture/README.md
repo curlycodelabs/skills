@@ -5,7 +5,7 @@ Architectural principles for boundaries, dependency direction and system structu
 ## Claude Code plugin
 
 ```bash
-claude plugin marketplace add curlycodelabs/skills
+claude plugin marketplace add curlystudio/skills
 claude plugin install clean-architecture@curlycode
 ```
 

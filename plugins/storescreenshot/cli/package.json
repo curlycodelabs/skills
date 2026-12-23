@@ -33,10 +33,10 @@
   "homepage": "https://storescreenshot.app/?utm_source=npm&utm_medium=package",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/curlycodelabs/skills.git",
+    "url": "git+https://github.com/curlystudio/skills.git",
     "directory": "plugins/storescreenshot/cli"
   },
-  "author": "CurlyCode Labs",
+  "author": "Curly Studio",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
