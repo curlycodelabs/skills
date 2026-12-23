@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.8.0...storescreenshot-cli-v1.9.0) (2026-12-23)
+
+### Features
+
+* **storescreenshot-cli:** say in the preview whether the server would accept the drawing, and lift the npm release delay in the printed commands ([44b6080](https://github.com/curlycodelabs/skills/commit/44b60800639e360609c85a6bc63b1f2e061dc19f))
+
 ## [1.8.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.7.0...storescreenshot-cli-v1.8.0) (2026-12-22)
 
 ### Features
