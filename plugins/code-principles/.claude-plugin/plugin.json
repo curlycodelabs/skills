@@ -1,6 +1,6 @@
 {
   "name": "code-principles",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Actionable principles for writing, refactoring and debugging code, distilled from Clean Code and The Pragmatic Programmer.",
   "author": {
     "name": "Curly Studio",
