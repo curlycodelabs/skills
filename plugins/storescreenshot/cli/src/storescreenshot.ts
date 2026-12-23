@@ -19,12 +19,16 @@ import { status } from './status.js';
 import { texts } from './texts.js';
 import { translate } from './translate.js';
 
-async function version(): Promise<void> {
+async function readVersion(): Promise<string> {
   const packageJson: { version: string } = JSON.parse(
     await readFile(new URL('../package.json', import.meta.url), 'utf8'),
   );
 
-  console.log(packageJson.version);
+  return packageJson.version;
+}
+
+async function version(): Promise<void> {
+  console.log(await readVersion());
 }
 
 const COMMANDS = new Map<string, (argv: string[]) => Promise<void>>([
@@ -60,7 +64,7 @@ const USAGE = `Usage: ${CLI_COMMAND} <command>
                             Create the project and write the brief instructions in the folder
   brief --dir <folder>      Send <folder>/brief.json and write the instructions of each frame
   preview <index> --dir <folder>
-                            Render the drawing of a frame under its device, to look at it before sending
+                            Render the drawing of a frame under its device, to look at it before sending, and say whether it would be accepted
   frame <index> --dir <folder> [--note <text>]
                             Send <folder>/frame-<index>-back.svg (and -side.svg) as the drawing of a frame
   status --dir <folder> [--project <id>]
@@ -92,6 +96,12 @@ if (!IS_DEFAULT_API_URL && command !== '--version') {
 }
 
 const run = command === undefined ? undefined : COMMANDS.get(command);
+
+if (!run && command !== undefined && !command.startsWith('-')) {
+  fail(`${USAGE}
+
+Unknown command "${command}" in version ${await readVersion()}. When the guide names it, this version is too old: run the command exactly as the guide writes it, with --min-release-age=0.`);
+}
 
 if (!run) {
   fail(USAGE);

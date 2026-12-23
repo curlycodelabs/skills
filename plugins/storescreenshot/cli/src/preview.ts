@@ -3,7 +3,7 @@ import { readFile, rm, writeFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 
-import { CLI_COMMAND, fail } from './api.js';
+import { CLI_COMMAND, fail, tryRequest } from './api.js';
 import {
   type Canvas,
   type FrameLayout,
@@ -19,6 +19,7 @@ const run = promisify(execFile);
 const PHONE_CANVAS: Canvas = { width: 600, height: 1300 };
 const TABLET_MIN_ASPECT = 0.62;
 const WING = 200;
+const CHECK_TIMEOUT_MS = 60_000;
 const BEZEL = 12;
 
 interface DeviceShape {
@@ -239,6 +240,36 @@ async function render(svgPath: string, pngPath: string): Promise<boolean> {
   return false;
 }
 
+interface DrawingCheck {
+  isAccepted: boolean;
+  reason: string;
+}
+
+async function describeCheck(
+  projectId: string,
+  frameIndex: number,
+  back: string,
+  side: string | undefined,
+): Promise<string> {
+  const response = await tryRequest<DrawingCheck>(
+    `/api/v1/projects/${projectId}/frames/${frameIndex}/check`,
+    { method: 'POST', body: JSON.stringify({ back, side }) },
+    CHECK_TIMEOUT_MS,
+  );
+
+  if (response?.status === 200 && response.body.isAccepted) {
+    return 'StoreScreenshot checked this drawing and accepts it as it is. Nothing was sent.';
+  }
+
+  if (response?.status === 200) {
+    return `WARNING: StoreScreenshot would refuse this drawing: ${response.body.reason ?? 'no details'}\nFix it before you send the frame. This check used no attempt.`;
+  }
+
+  const reason = response ? ` (${response.status}): ${response.body.error ?? 'no details'}` : '.';
+
+  return `StoreScreenshot could not check this drawing${reason} The frame command checks it when you send it.`;
+}
+
 export async function preview(argv: string[]): Promise<void> {
   const { values, positionals } = parseArgs({
     args: argv,
@@ -267,6 +298,7 @@ export async function preview(argv: string[]): Promise<void> {
 
   const side = (await readOptional(paths.side)) ?? (await readOptional(paths.currentSide));
   const screenshot = await embedScreenshot(workspace.screenshots[layout.screenshotIndex]);
+  const check = describeCheck(workspace.projectId, frameIndex, back, side);
 
   await writeFile(
     paths.previewSvg,
@@ -277,6 +309,7 @@ export async function preview(argv: string[]): Promise<void> {
     console.log(
       `No SVG renderer was found (rsvg-convert, sips, magick, or inkscape). The preview is composed at ${paths.previewSvg}: render it with a tool you have, or open it in a browser.`,
     );
+    console.log(await check);
     return;
   }
 
@@ -286,4 +319,5 @@ export async function preview(argv: string[]): Promise<void> {
   console.log(
     `Open it and look at it before you send the frame. It shows your layers under the device with its screenshot, and the headline band as a dashed red outline, which the final frame does not have. The text is set in a stand-in font, and the subhead may sit on a colored tag in the final frame, so only the alignment and the band are exact.${layout.callout ? ' The dashed blue box is the callout, a piece of the screenshot enlarged over the device: it hides what you draw under it.' : ''} On a frame with a SIDE layer, the gray wings are the neighbor frames with their devices.`,
   );
+  console.log(await check);
 }

@@ -19,24 +19,26 @@ The agent reads the guide and runs this CLI through `npx`. Nothing to install. U
 Every command of a run takes `--dir`, a working folder outside your project that holds the captures, the instructions the CLI writes, and the files the agent writes.
 
 ```bash
-npx -y @curlycode/storescreenshot@latest login
-npx -y @curlycode/storescreenshot@latest me
-npx -y @curlycode/storescreenshot@latest listing --store app-store --bundle-id com.example.app
-npx -y @curlycode/storescreenshot@latest rules --dir <folder> --screenshots 5 --language en
-npx -y @curlycode/storescreenshot@latest start --dir <folder> --app-name "My App" --description-file <folder>/description.txt --language en --agent "Claude Code" --model "<model>" <folder>/1-home.png <folder>/2-detail.png
-npx -y @curlycode/storescreenshot@latest brief --dir <folder>
-npx -y @curlycode/storescreenshot@latest preview 0 --dir <folder>
-npx -y @curlycode/storescreenshot@latest frame 0 --dir <folder>
-npx -y @curlycode/storescreenshot@latest status --dir <folder>
-npx -y @curlycode/storescreenshot@latest captures --project <id> 1=<folder>/2-detail.png
-npx -y @curlycode/storescreenshot@latest texts --project <id> --locale fr --file <folder>/texts-fr.json
-npx -y @curlycode/storescreenshot@latest add-frame --dir <folder> --capture <folder>/6-stats.png --headline "Track your wins" --illustration "A trophy on a soft podium"
-npx -y @curlycode/storescreenshot@latest remove-frame 2 --dir <folder>
-npx -y @curlycode/storescreenshot@latest translate --dir <folder> --locale fr
-npx -y @curlycode/storescreenshot@latest connect --key-file ~/Downloads/AuthKey_XXXXXXXXXX.p8 --issuer-id <id>
-npx -y @curlycode/storescreenshot@latest ship --store app-store --bundle-id com.example.app --dir <folder>
-npx -y @curlycode/storescreenshot@latest ship --confirm <uploadId>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest login
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest me
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest listing --store app-store --bundle-id com.example.app
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest rules --dir <folder> --screenshots 5 --language en
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest start --dir <folder> --app-name "My App" --description-file <folder>/description.txt --language en --agent "Claude Code" --model "<model>" <folder>/1-home.png <folder>/2-detail.png
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest brief --dir <folder>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest preview 0 --dir <folder>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest frame 0 --dir <folder>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest status --dir <folder>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest captures --project <id> 1=<folder>/2-detail.png
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest texts --project <id> --locale fr --file <folder>/texts-fr.json
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest add-frame --dir <folder> --capture <folder>/6-stats.png --headline "Track your wins" --illustration "A trophy on a soft podium"
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest remove-frame 2 --dir <folder>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest translate --dir <folder> --locale fr
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest connect --key-file ~/Downloads/AuthKey_XXXXXXXXXX.p8 --issuer-id <id>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest ship --store app-store --bundle-id com.example.app --dir <folder>
+npx -y --min-release-age=0 @curlycode/storescreenshot@latest ship --confirm <uploadId>
 ```
+
+`--min-release-age=0` matters when npm is set to hold back recent releases (`min-release-age` in `.npmrc`): `npx` would then run an older CLI that does not know every command of the guide. It applies to this one command, and changes no setting.
 
 - `login` opens StoreScreenshot in the browser. Sign in, or sign up for free, and click Authorize. The token is saved to `~/.config/storescreenshot/token`. On a machine without a browser, create a token in Settings, Agents, and pipe it to `login --token-stdin`.
 - `me` shows the signed-in account, whether it has the lifetime license, and which stores are connected.
@@ -44,7 +46,7 @@ npx -y @curlycode/storescreenshot@latest ship --confirm <uploadId>
 - `rules` writes `brief-rules.md` in the folder: the rules of the brief for that number of screenshots, before the project exists, so an agent can draft the texts and the art direction while the app builds.
 - `start` creates the project from the screenshots, in gallery order, with the name of the agent and of the model that will draw. It writes `brief-instructions.md` in the folder and prints the studio link. The screenshots are portrait captures of one device: phone captures make a phone project, tablet captures make an iPad project, and `start` says so. A mix of the two, or a landscape capture, is refused. `--language <code>` says which language the set is in: the texts are written in it, and the set goes to that language of the listing.
 - `brief` sends `<folder>/brief.json`, the brief the agent wrote from those instructions. A refusal lists the fields to fix. On success it writes one `frame-<index>.md` per frame, with the drawing instructions, and says when a callout is not shown and why.
-- `preview <index>` renders the drawing of one frame to `<folder>/frame-<index>-preview.png`, under the device (a phone, or a tablet for an iPad project) with its screenshot and with the headline band outlined, so the agent looks at its work before sending it. It runs on the machine, with the first renderer it finds: `rsvg-convert`, `sips` (built into macOS), `magick`, or `inkscape`. Without one, it leaves the composed `frame-<index>-preview.svg` to open in a browser.
+- `preview <index>` renders the drawing of one frame to `<folder>/frame-<index>-preview.png`, under the device (a phone, or a tablet for an iPad project) with its screenshot and with the headline band outlined, so the agent looks at its work before sending it. It runs on the machine, with the first renderer it finds: `rsvg-convert`, `sips` (built into macOS), `magick`, or `inkscape`. Without one, it leaves the composed `frame-<index>-preview.svg` to open in a browser. It also asks StoreScreenshot whether it would accept the drawing (its limits, its render time, the empty headline band), and prints the reason when it would not. That check sends nothing to the project and uses no attempt, and the preview still works without a connection.
 - `frame <index>` sends the drawing of one frame: `<folder>/frame-<index>-back.svg`, and `frame-<index>-side.svg` when the frame asks for one. A refused drawing comes back with its reason. Sending a frame that is already ready adds a new version of it, and `--note` labels that version in the studio.
 - `status` lists what is left to draw and writes the instruction files again, to resume a run. With `--project <id>` it loads an existing project into an empty folder, to redraw one of its frames.
 - `captures` replaces app captures inside the devices of a project that already exists, so a set is updated in place when the app changed, with no new project. Each file is passed as `<index>=<file>`, where the first screenshot is 0, or every file with no index to replace them all. It works on the original branch, or on a language branch with `--locale <code>` (or `--branch <id>`). The layout, the texts, and the drawings stay as they are.

@@ -37,7 +37,8 @@ function tokenFileName(): string {
 
 export const TOKEN_FILE = join(homedir(), '.config', 'storescreenshot', tokenFileName());
 
-const NPX_COMMAND = 'npx -y @curlycode/storescreenshot@latest';
+// npm can be set to hold back recent releases (min-release-age). An older CLI does not know every command of the live guide, so the printed commands lift that delay, for this package only.
+const NPX_COMMAND = 'npx -y --min-release-age=0 @curlycode/storescreenshot@latest';
 
 // On another server, the printed commands carry the variable, so they work when pasted as they are.
 export const CLI_COMMAND = IS_DEFAULT_API_URL
@@ -105,6 +106,32 @@ export async function request<T>(path: string, init: RequestOptions = {}): Promi
     return await parseResponse<T>(response);
   } catch (error) {
     unreachable(error);
+  }
+}
+
+// For a step the command can do without: no answer means no token, no network, or a server that is too slow.
+export async function tryRequest<T>(
+  path: string,
+  init: RequestOptions,
+  timeoutMs: number,
+): Promise<ApiResponse<T> | undefined> {
+  if (!TOKEN) {
+    return undefined;
+  }
+
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      ...init,
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: {
+        Authorization: `Bearer ${TOKEN}`,
+        'Content-Type': 'application/json',
+      },
+    });
+
+    return await parseResponse<T>(response);
+  } catch {
+    return undefined;
   }
 }
 
