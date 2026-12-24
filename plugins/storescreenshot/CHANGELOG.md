@@ -1,3 +1,9 @@
+## [0.5.2](https://github.com/curlystudio/skills/compare/storescreenshot-v0.5.1...storescreenshot-v0.5.2) (2026-12-24)
+
+### Bug Fixes
+
+* rename the cli to @curlystudio/storescreenshot ([706c2a6](https://github.com/curlystudio/skills/commit/706c2a6f8b4bb7c6100ad8f1d5a10965691fc543))
+
 ## [0.5.1](https://github.com/curlystudio/skills/compare/storescreenshot-v0.5.0...storescreenshot-v0.5.1) (2026-12-23)
 
 ### Documentation
