@@ -38,7 +38,7 @@ function tokenFileName(): string {
 export const TOKEN_FILE = join(homedir(), '.config', 'storescreenshot', tokenFileName());
 
 // npm can be set to hold back recent releases (min-release-age). An older CLI does not know every command of the live guide, so the printed commands lift that delay, for this package only.
-const NPX_COMMAND = 'npx -y --min-release-age=0 @curlycode/storescreenshot@latest';
+const NPX_COMMAND = 'npx -y --min-release-age=0 @curlystudio/storescreenshot@latest';
 
 // On another server, the printed commands carry the variable, so they work when pasted as they are.
 export const CLI_COMMAND = IS_DEFAULT_API_URL

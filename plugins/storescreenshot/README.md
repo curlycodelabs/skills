@@ -10,7 +10,7 @@ Paste this in Claude Code, Codex, Antigravity, Grok Build, or any other coding a
 Follow https://storescreenshot.app/setup.md to create App Store screenshots for my app
 ```
 
-Nothing to install. The agent follows the guide and runs the [`@curlycode/storescreenshot` CLI](cli) through `npx`. Use a strong model: the [guide](https://storescreenshot.app/setup.md) lists the supported ones, and small models such as Claude Haiku are refused.
+Nothing to install. The agent follows the guide and runs the [`@curlystudio/storescreenshot` CLI](cli) through `npx`. Use a strong model: the [guide](https://storescreenshot.app/setup.md) lists the supported ones, and small models such as Claude Haiku are refused.
 
 ## Claude Code plugin
 
@@ -36,7 +36,7 @@ The first time, the agent opens a StoreScreenshot page in your browser: sign in,
 ## What is in this folder
 
 - `skills/storescreenshot/SKILL.md`: the Claude Code skill. It loads the guide from https://storescreenshot.app/setup.md, so it stays current without an update
-- `cli/`: the `@curlycode/storescreenshot` npm package the agent runs
+- `cli/`: the `@curlystudio/storescreenshot` npm package the agent runs
 
 ## Guides
 

@@ -1,4 +1,4 @@
-# @curlycode/storescreenshot
+# @curlystudio/storescreenshot
 
 Turn your iOS or Android app into App Store and Google Play screenshots from your coding agent. Your agent runs the app in the simulator, captures the screens that sell it, and designs the gallery itself: it writes the copy and draws each backdrop, and this CLI sends its work to [StoreScreenshot](https://storescreenshot.app/?utm_source=npm&utm_medium=readme), the app store screenshot generator, which lays out the phone, the fonts, and the texts.
 
@@ -19,23 +19,23 @@ The agent reads the guide and runs this CLI through `npx`. Nothing to install. U
 Every command of a run takes `--dir`, a working folder outside your project that holds the captures, the instructions the CLI writes, and the files the agent writes.
 
 ```bash
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest login
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest me
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest listing --store app-store --bundle-id com.example.app
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest rules --dir <folder> --screenshots 5 --language en
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest start --dir <folder> --app-name "My App" --description-file <folder>/description.txt --language en --agent "Claude Code" --model "<model>" <folder>/1-home.png <folder>/2-detail.png
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest brief --dir <folder>
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest preview 0 --dir <folder>
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest frame 0 --dir <folder>
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest status --dir <folder>
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest captures --project <id> 1=<folder>/2-detail.png
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest texts --project <id> --locale fr --file <folder>/texts-fr.json
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest add-frame --dir <folder> --capture <folder>/6-stats.png --headline "Track your wins" --illustration "A trophy on a soft podium"
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest remove-frame 2 --dir <folder>
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest translate --dir <folder> --locale fr
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest connect --key-file ~/Downloads/AuthKey_XXXXXXXXXX.p8 --issuer-id <id>
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest ship --store app-store --bundle-id com.example.app --dir <folder>
-npx -y --min-release-age=0 @curlycode/storescreenshot@latest ship --confirm <uploadId>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest login
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest me
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest listing --store app-store --bundle-id com.example.app
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest rules --dir <folder> --screenshots 5 --language en
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest start --dir <folder> --app-name "My App" --description-file <folder>/description.txt --language en --agent "Claude Code" --model "<model>" <folder>/1-home.png <folder>/2-detail.png
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest brief --dir <folder>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest preview 0 --dir <folder>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest frame 0 --dir <folder>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest status --dir <folder>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest captures --project <id> 1=<folder>/2-detail.png
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest texts --project <id> --locale fr --file <folder>/texts-fr.json
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest add-frame --dir <folder> --capture <folder>/6-stats.png --headline "Track your wins" --illustration "A trophy on a soft podium"
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest remove-frame 2 --dir <folder>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest translate --dir <folder> --locale fr
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest connect --key-file ~/Downloads/AuthKey_XXXXXXXXXX.p8 --issuer-id <id>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest ship --store app-store --bundle-id com.example.app --dir <folder>
+npx -y --min-release-age=0 @curlystudio/storescreenshot@latest ship --confirm <uploadId>
 ```
 
 `--min-release-age=0` matters when npm is set to hold back recent releases (`min-release-age` in `.npmrc`): `npx` would then run an older CLI that does not know every command of the guide. It applies to this one command, and changes no setting.

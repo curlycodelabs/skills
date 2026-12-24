@@ -12,7 +12,7 @@ Paste this in Claude Code, Codex, Antigravity, Grok Build, or any other coding a
 Follow https://storescreenshot.app/setup.md to create App Store screenshots for my app
 ```
 
-Nothing to install. The agent follows the guide and runs the [`@curlycode/storescreenshot` CLI](plugins/storescreenshot/cli) through `npx`.
+Nothing to install. The agent follows the guide and runs the [`@curlystudio/storescreenshot` CLI](plugins/storescreenshot/cli) through `npx`.
 
 1. It reads your code and runs the app in the iOS simulator or the Android emulator, with believable demo data.
 2. It captures your best screens and shows you its plan before anything is sent.
