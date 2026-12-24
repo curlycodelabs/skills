@@ -1,3 +1,13 @@
+## [1.9.1](https://github.com/curlystudio/skills/compare/storescreenshot-cli-v1.9.0...storescreenshot-cli-v1.9.1) (2026-12-24)
+
+### Bug Fixes
+
+* rename the cli to @curlystudio/storescreenshot ([706c2a6](https://github.com/curlystudio/skills/commit/706c2a6f8b4bb7c6100ad8f1d5a10965691fc543))
+
+### Documentation
+
+* point the install commands and manifests at curlystudio, since the github organization was renamed and the old name is free for anyone to take ([9219255](https://github.com/curlystudio/skills/commit/9219255e30b14099b2585e86866a3b5baf4fa7cc))
+
 ## [1.9.0](https://github.com/curlycodelabs/skills/compare/storescreenshot-cli-v1.8.0...storescreenshot-cli-v1.9.0) (2026-12-23)
 
 ### Features
